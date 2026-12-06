@@ -98,7 +98,13 @@ ul { list-style: none; }
 @media screen {
   html { font-size: 15px; scroll-behavior: smooth; }
   .page { max-width: 950px; padding: 48px 32px 104px; }
-  .skills { margin-top: 26px; }
+  /* 화면에는 쪽 나눔이 없으므로 섹션 · 회사 · 프로젝트 사이를 넓혀 경계를 보인다(인쇄 간격은 그대로) */
+  .sec { margin-top: 34px; }
+  .sec.intro { margin-top: 22px; }
+  .sec.break { margin-top: 84px; }
+  .proj { margin-top: 26px; }
+  .xco.next, .keep.newpage > .xco.next { margin-top: 64px; padding-top: 16px; border-top: 1.5px solid #000; }
+  .skills { margin-top: 64px; }
   .proj, .xco { scroll-margin-top: 16px; }
   a:hover { text-decoration-color: #000; }
   a:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
@@ -145,7 +151,10 @@ ul { list-style: none; }
   .core-d { grid-area: d; }
   .core-k { grid-area: k; }
 
-  .proj { margin-top: 20px; }
+  .sec.break { margin-top: 64px; }
+  .xco.next, .keep.newpage > .xco.next { margin-top: 48px; }
+  .skills { margin-top: 48px; }
+  .proj { margin-top: 24px; }
   .proj-head { flex-wrap: wrap; gap: 1px 10px; }
   .proj-period { margin-left: 0; flex-basis: 100%; color: #555; }
   .story p { line-height: 1.7; }
