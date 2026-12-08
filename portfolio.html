@@ -1,0 +1,3347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="박진홍 — DevOps Engineer 5년 10개월. AWS EKS, Kubernetes, Terraform, ArgoCD, GitHub Actions 기반 인프라 자동화 전문가의 포트폴리오.">
+  <meta property="og:title" content="박진홍 | DevOps Engineer 포트폴리오">
+  <meta property="og:description" content="안정적인 인프라와 자동화된 배포 파이프라인으로 개발팀의 속도와 신뢰성을 높이는 DevOps Engineer">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://95jinhong.github.io/portfolio.html">
+  <meta property="og:image" content="https://95jinhong.github.io/assets/og-thumbnail-v2.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="박진홍 | DevOps Engineer 포트폴리오">
+  <meta name="twitter:description" content="안정적인 인프라와 자동화된 배포 파이프라인으로 개발팀의 속도와 신뢰성을 높이는 DevOps Engineer">
+  <link rel="canonical" href="https://95jinhong.github.io/portfolio.html">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍💻</text></svg>">
+  <title>박진홍 | DevOps Engineer 포트폴리오</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <style>
+    /* ============================================================
+       CSS Custom Properties — Soft Pastel
+       ============================================================ */
+    :root {
+      --color-bg: #f7f5f2;
+      --color-bg-alt: #f0ede9;
+      --color-bg-card: #ffffff;
+      --color-text: #2d3748;
+      --color-text-sub: #718096;
+      --color-text-muted: #718096;
+      --color-primary: #6366f1;
+      --color-primary-dark: #4f46e5;
+      --color-primary-light: #eef2ff;
+      --color-border: #e2e8f0;
+      --color-accent-bg: #ecfdf5;
+      --color-accent-text: #065f46;
+      --color-divider: #edf2f7;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --max-width: 860px;
+      --section-gap: 4rem;
+      --card-padding: 1.5rem;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #1e1f2e;
+      --color-bg-alt: #252638;
+      --color-bg-card: #2a2b3d;
+      --color-text: #dde1f0;
+      --color-text-sub: #9ba3c4;
+      --color-text-muted: #9ba3c4;
+      --color-primary: #a5b4fc;
+      --color-primary-dark: #c7d2fe;
+      --color-primary-light: #2e3158;
+      --color-border: #3a3d5c;
+      --color-accent-bg: #1e2f2a;
+      --color-accent-text: #86efac;
+      --color-divider: #4a4f7a;
+    }
+
+    /* ============================================================
+       Reset & Base
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--color-bg);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    a:hover {
+      opacity: 0.75;
+      text-decoration: none;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* ============================================================
+       Layout
+       ============================================================ */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    main {
+      padding-bottom: 5rem;
+    }
+
+    section {
+      padding: var(--section-gap) 0;
+    }
+
+    /* Section fade-up animation */
+    .section-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--color-text);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 2px solid var(--color-divider);
+      margin: 0 0 2rem;
+    }
+
+    /* ============================================================
+       Sticky Nav — Soft clean
+       ============================================================ */
+    .sticky-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--color-border);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.06);
+      transform: translateY(-100%);
+      transition: transform 0.3s ease, background 0.3s, border-color 0.3s;
+    }
+
+    .sticky-nav.visible {
+      transform: translateY(0);
+    }
+
+    [data-theme="dark"] .sticky-nav {
+      background: rgba(30, 31, 46, 0.95);
+    }
+
+    [data-theme="dark"] .profile-photo {
+      border-color: #000000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] .profile-career-badge {
+      background: #3a3d5c;
+      color: #c7d2fe;
+    }
+
+
+
+    [data-theme="dark"] .about-highlight {
+      background: #2e2a1e;
+      border-left-color: #fbbf24;
+    }
+
+    [data-theme="dark"] .about-highlight--interest {
+      background: #1a2e2a;
+      border-left-color: #5eead4;
+    }
+
+    [data-theme="dark"] .skill-strip:nth-child(1) { background: #252745; border-color: #4a4f7a; }
+    [data-theme="dark"] .skill-strip:nth-child(1) .skill-strip-name { color: #a5b4fc; }
+    [data-theme="dark"] .skill-strip:nth-child(1) .skill-chip { background: rgba(0,0,0,0.2); border-color: #6366f1; color: #a5b4fc; }
+
+    [data-theme="dark"] .skill-strip:nth-child(2) { background: #2e2518; border-color: #6b5530; }
+    [data-theme="dark"] .skill-strip:nth-child(2) .skill-strip-name { color: #fdba74; }
+    [data-theme="dark"] .skill-strip:nth-child(2) .skill-chip { background: rgba(0,0,0,0.2); border-color: #f97316; color: #fdba74; }
+
+    [data-theme="dark"] .skill-strip:nth-child(3) { background: #1e2a3a; border-color: #2d4a6b; }
+    [data-theme="dark"] .skill-strip:nth-child(3) .skill-strip-name { color: #7dd3fc; }
+    [data-theme="dark"] .skill-strip:nth-child(3) .skill-chip { background: rgba(0,0,0,0.2); border-color: #38bdf8; color: #7dd3fc; }
+
+    [data-theme="dark"] .skill-strip:nth-child(4) { background: #251e3a; border-color: #4a3a6b; }
+    [data-theme="dark"] .skill-strip:nth-child(4) .skill-strip-name { color: #c4b5fd; }
+    [data-theme="dark"] .skill-strip:nth-child(4) .skill-chip { background: rgba(0,0,0,0.2); border-color: #a855f7; color: #c4b5fd; }
+
+    [data-theme="dark"] .skill-strip:nth-child(5) { background: #2e2a1e; border-color: #6b5e2a; }
+    [data-theme="dark"] .skill-strip:nth-child(5) .skill-strip-name { color: #fcd34d; }
+    [data-theme="dark"] .skill-strip:nth-child(5) .skill-chip { background: rgba(0,0,0,0.2); border-color: #f59e0b; color: #fcd34d; }
+
+    [data-theme="dark"] .skill-strip:nth-child(6) { background: #2e1e22; border-color: #6b3a42; }
+    [data-theme="dark"] .skill-strip:nth-child(6) .skill-strip-name { color: #fda4af; }
+    [data-theme="dark"] .skill-strip:nth-child(6) .skill-chip { background: rgba(0,0,0,0.2); border-color: #fb7185; color: #fda4af; }
+
+    /* 다크모드 — 주요 역량 카드 */
+    [data-theme="dark"] .whatido-card:nth-child(1) { background: #252745; border-color: #4a4f7a; }
+    [data-theme="dark"] .whatido-card:nth-child(2) { background: #2e2a1e; border-color: #6b5e2a; }
+    [data-theme="dark"] .whatido-card:nth-child(3) { background: #1a2e28; border-color: #2d5a48; }
+    [data-theme="dark"] .whatido-card:nth-child(4) { background: #1e2a3a; border-color: #2d4a6b; }
+
+    [data-theme="dark"] .whatido-title { color: #e8ecf8; }
+    [data-theme="dark"] .whatido-desc  { color: #b0bad8; }
+
+    [data-theme="dark"] .profile-tagline {
+      color: #c4c9e0;
+    }
+
+    /* 다크모드 — 프로젝트 본문 */
+    [data-theme="dark"] .project-body p,
+    [data-theme="dark"] .project-body li {
+      color: #a0aac0;
+    }
+    [data-theme="dark"] .project-body strong {
+      color: #c7d2fe;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .project-section-title {
+      color: #a5b4fc;
+    }
+    [data-theme="dark"] .contribution-badge {
+      color: #a0aac0;
+    }
+    [data-theme="dark"] .achievement-tag {
+      background: #252638;
+      color: #9ba3c4;
+      border-color: #3a3d5c;
+    }
+
+    /* 다크모드 — 본문 강조 (kpi-highlight, strong) 통일 */
+    [data-theme="dark"] .kpi-highlight {
+      color: #34d399;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .project-body strong {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* 다크모드 — 기술블로그·기사 링크 */
+    [data-theme="dark"] .project-ref-link {
+      color: #cbd5e1;
+      background: #2d3748;
+      border-color: #4a5568;
+    }
+    [data-theme="dark"] .project-ref-link:hover {
+      background: #4a5568;
+      color: #f1f5f9;
+    }
+
+    /* 다크모드 — 섹션 타이틀 */
+    [data-theme="dark"] .section-title { color: #e8ecf8; }
+    [data-theme="dark"] .section-divider { border-color: #4a4f7a; }
+
+    /* 다크모드 — 자격증·학력·수상 카드 */
+    [data-theme="dark"] .bottom-card {
+      background: #2a2b3d;
+      border-color: #3a3d5c;
+    }
+    [data-theme="dark"] .bottom-card-title { color: #c7d2fe; }
+    [data-theme="dark"] .cert-name,
+    [data-theme="dark"] .edu-school,
+    [data-theme="dark"] .award-name { color: #e8ecf8; }
+    [data-theme="dark"] .cert-date,
+    [data-theme="dark"] .edu-major,
+    [data-theme="dark"] .edu-period,
+    [data-theme="dark"] .award-org { color: #9ba3c4; }
+
+    /* 다크모드 — 경력 카드 */
+    [data-theme="dark"] .company-name { color: #e8ecf8; }
+    [data-theme="dark"] .company-desc { color: #9ba3c4; }
+    [data-theme="dark"] .project-card {
+      background: #2a2b3d;
+      border-color: #3a3d5c;
+    }
+    [data-theme="dark"] .project-title { color: #c7d2fe; }
+    [data-theme="dark"] .project-summary { color: #b0bad8; }
+    [data-theme="dark"] .role-tag {
+      background: #2e3158;
+      color: #c7d2fe;
+      border-color: #4a4f7a;
+    }
+    [data-theme="dark"] .project-tag {
+      background: #252638;
+      color: #9ba3c4;
+      border-color: #3a3d5c;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--color-text);
+      margin-right: 1rem;
+      flex-shrink: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      letter-spacing: -0.01em;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.75rem;
+      min-height: 50px;
+      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text);
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      flex-shrink: 0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary-dark);
+      background: var(--color-primary-light);
+      opacity: 1;
+    }
+
+    .nav-link.active {
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .nav-spacer {
+      flex: 1;
+    }
+
+    /* ============================================================
+       Page Toggle FAB (우측 하단 플로팅 버튼 — 모노톤)
+       ============================================================ */
+    .page-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9998;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 11px;
+      background: #1f2937;
+      color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.1);
+      text-decoration: none;
+      overflow: hidden;
+      transition: padding 0.22s ease, box-shadow 0.22s ease, transform 0.15s ease, background 0.2s;
+    }
+
+    .page-fab:hover,
+    .page-fab:focus-visible,
+    .page-fab.expanded {
+      padding: 0 14px 0 12px;
+      transform: translateY(-1px);
+      background: #111827;
+      color: #fff;
+      opacity: 1;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .page-fab:active { transform: translateY(0); }
+
+    .page-fab-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .page-fab-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: max-width 0.22s ease, opacity 0.18s ease, margin-left 0.22s ease;
+    }
+
+    .page-fab:hover .page-fab-label,
+    .page-fab:focus-visible .page-fab-label,
+    .page-fab.expanded .page-fab-label {
+      max-width: 140px;
+      opacity: 1;
+      margin-left: 7px;
+    }
+
+    [data-theme="dark"] .page-fab {
+      background: #4b5563;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="dark"] .page-fab:hover,
+    [data-theme="dark"] .page-fab:focus-visible,
+    [data-theme="dark"] .page-fab.expanded {
+      background: #6b7280;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 600px) {
+      .page-fab { bottom: 16px; right: 16px; }
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid #374151;
+      background: #1f2937;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    [data-theme="dark"] .theme-toggle {
+      background: #ffffff;
+      border-color: #e5e7eb;
+      color: #f59e0b;
+    }
+
+    .theme-toggle:hover {
+      background: #111827;
+      border-color: #4b5563;
+      color: #e5e7eb;
+    }
+
+    [data-theme="dark"] .theme-toggle:hover {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #d97706;
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .theme-toggle .icon-sun  { display: none; }
+    .theme-toggle .icon-moon {
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun  {
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.6)) drop-shadow(0 0 2px rgba(251, 191, 36, 0.4));
+    }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* ============================================================
+       Profile Header
+       ============================================================ */
+    #profile {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .profile-card {
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: 1.25rem;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .profile-header-row {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .profile-photo {
+      width: 150px;
+      height: 150px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1a1a1a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .profile-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .profile-name {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--color-text);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .profile-role {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin: 0;
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .profile-career-badge {
+      display: inline-block;
+      background: #111827;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.15rem 0.6rem;
+      border-radius: 9999px;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+    }
+
+    .profile-tagline {
+      font-size: 0.975rem;
+      color: var(--color-text);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .profile-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.875rem;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      min-height: 36px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .contact-link:hover {
+      background: var(--color-primary-light);
+      border-color: #c7d2fe;
+      color: var(--color-primary-dark);
+      opacity: 1;
+    }
+
+    .contact-link svg {
+      flex-shrink: 0;
+    }
+
+    .profile-divider {
+      border: none;
+      border-top: 1.5px dashed #a0aec0;
+      margin: 0 0 1.5rem 0;
+    }
+
+    /* ============================================================
+       About (통합됨)
+       ============================================================ */
+    .about-paragraphs p {
+      margin-bottom: 1rem;
+      color: var(--color-text);
+      line-height: 1.8;
+      font-size: 0.975rem;
+    }
+
+    .about-paragraphs p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlight {
+      border-left: 4px solid #d97706;
+      background: #fffbeb;
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 1.5rem;
+    }
+
+    .about-highlight--interest {
+      border-left-color: #0d9488;
+      background: #f0fdfa;
+    }
+
+    .about-highlight + .about-highlight {
+      margin-top: 0.75rem;
+    }
+
+    .about-highlight p {
+      margin-bottom: 0 !important;
+      font-size: 0.925rem;
+      color: var(--color-text);
+    }
+
+    /* ============================================================
+       Skills Section — 풀와이드 가로 스트립
+       ============================================================ */
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .skill-strip {
+      display: flex;
+      flex-direction: column;
+      padding: 1.2rem;
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      gap: 0.5rem;
+    }
+
+    .skill-strip:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .skill-strip-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .skill-strip-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .skill-strip-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #111827;
+    }
+
+    .skill-strip-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .skill-chip {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: #fff;
+      border: 1.5px solid;
+    }
+
+    /* 카테고리별 색상 — 1. Cloud & Container */
+    .skill-strip:nth-child(1) { background: #eef2ff; border-color: #c7d2fe; }
+    .skill-strip:nth-child(1) .skill-strip-name { color: #111827; }
+    .skill-strip:nth-child(1) .skill-chip { border-color: #818cf8; color: #4338ca; }
+
+    /* 2. IaC / CI·CD */
+    .skill-strip:nth-child(2) { background: #fff7ed; border-color: #fed7aa; }
+    .skill-strip:nth-child(2) .skill-strip-name { color: #111827; }
+    .skill-strip:nth-child(2) .skill-chip { border-color: #fb923c; color: #c2410c; }
+
+    /* 3. Observability */
+    .skill-strip:nth-child(3) { background: #eff6ff; border-color: #bfdbfe; }
+    .skill-strip:nth-child(3) .skill-strip-name { color: #111827; }
+    .skill-strip:nth-child(3) .skill-chip { border-color: #38bdf8; color: #0369a1; }
+
+    /* 4. Data & Messaging */
+    .skill-strip:nth-child(4) { background: #f5f3ff; border-color: #ddd6fe; }
+    .skill-strip:nth-child(4) .skill-strip-name { color: #111827; }
+    .skill-strip:nth-child(4) .skill-chip { border-color: #c084fc; color: #6d28d9; }
+
+    /* 5. Security */
+    .skill-strip:nth-child(5) { background: #fffbeb; border-color: #fde68a; }
+    .skill-strip:nth-child(5) .skill-strip-name { color: #111827; }
+    .skill-strip:nth-child(5) .skill-chip { border-color: #fbbf24; color: #92400e; }
+
+    /* 6. Language / Other */
+    .skill-strip:nth-child(6) { background: #fff1f2; border-color: #fecdd3; }
+    .skill-strip:nth-child(6) .skill-strip-name { color: #111827; }
+    .skill-strip:nth-child(6) .skill-chip { border-color: #fb7185; color: #be123c; }
+
+    /* ============================================================
+       Core Competencies
+       ============================================================ */
+    .whatido-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .whatido-card {
+      padding: 1.5rem;
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .whatido-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .whatido-card:nth-child(1) { background: #eef2ff; }
+    .whatido-card:nth-child(2) { background: #fef3c7; }
+    .whatido-card:nth-child(3) { background: #ecfdf5; }
+    .whatido-card:nth-child(4) { background: #eff6ff; }
+
+    .whatido-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .whatido-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--color-text);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .whatido-desc {
+      color: var(--color-text-sub);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       경력 사항
+       ============================================================ */
+    .company-block {
+      margin-bottom: 4rem;
+    }
+
+    .company-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .company-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .company-header.no-toggle {
+      cursor: default;
+    }
+
+    .company-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+      border: 2px solid var(--color-border);
+      background: var(--color-bg-card);
+    }
+
+    .company-desc {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-text-sub);
+      margin-top: 0.15rem;
+    }
+
+    .company-name {
+      font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+      font-weight: 800;
+      color: var(--color-text);
+      letter-spacing: -0.03em;
+    }
+
+    .company-projects {
+      margin-top: 1rem;
+    }
+
+    .company-block.collapsed .company-projects {
+      display: none;
+    }
+
+    .company-show-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    .company-show-toggle:hover {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .company-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--color-text-sub);
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    .company-duration {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: #fff;
+      font-weight: 700;
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 0.2rem 0.65rem;
+      line-height: 1.4;
+    }
+
+    .company-env {
+      font-size: 0.85rem;
+      color: #7c6a0a;
+      margin-bottom: 1.75rem;
+      padding: 0.6rem 1rem;
+      background: #fef9c3;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid #eab308;
+      font-weight: 500;
+    }
+
+    /* Project Card */
+    .project-card {
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .project-card.open {
+      border-color: #c7d2fe;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+    }
+
+    .project-card.open:hover {
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.18);
+    }
+
+    .project-header {
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    .project-header:hover .project-title {
+      color: var(--color-primary);
+    }
+
+    .project-title {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      font-weight: 700;
+      color: var(--color-text);
+      flex: 1;
+      transition: color 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .project-period {
+      font-size: 0.75rem;
+      color: var(--color-text-sub);
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      background: var(--color-bg-alt);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--color-divider);
+    }
+
+    .project-toggle {
+      font-size: 1.1rem;
+      color: var(--color-text-sub);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .project-card.open .project-toggle {
+      transform: rotate(180deg);
+    }
+
+    .project-body {
+      padding: 0 1.5rem 1rem;
+      display: none;
+    }
+
+    .project-card.open .project-body {
+      display: block;
+    }
+
+    /* Always-visible summary row */
+    .project-summary {
+      padding: 0 1.5rem 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .achievement-tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+    }
+
+
+    /* Project content sections */
+    .project-section {
+      margin-bottom: 0.75rem;
+    }
+
+    .project-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-section ul {
+      list-style: disc;
+    }
+
+    .project-section ul li {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      margin-bottom: 0.25rem;
+      line-height: 1.5;
+    }
+
+    .project-section p {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      line-height: 1.5;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Contribution badge */
+    .contribution-badge {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      line-height: 1.55;
+      margin-bottom: 0.4rem;
+    }
+
+    .kpi-highlight {
+      color: #059669;
+      font-weight: 700;
+    }
+
+    /* Project ref links — inline badge in header */
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-ref-link {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      background: var(--color-primary-light, #eef2ff);
+      border: 1px solid var(--color-primary);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .project-ref-link:hover {
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+      opacity: 1;
+    }
+
+    /* Mermaid diagrams */
+    .diagram-wrap {
+      margin-top: 0.75rem;
+      overflow-x: auto;
+      background: var(--color-bg-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    pre.mermaid {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* ============================================================
+       자격증 / 학력 / 수상
+       ============================================================ */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .bottom-card {
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+      padding: var(--card-padding);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .bottom-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1.5px solid var(--color-divider);
+    }
+
+    .cert-item,
+    .edu-item,
+    .award-item {
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px dashed var(--color-divider);
+    }
+
+    .cert-item:last-child,
+    .edu-item:last-child,
+    .award-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cert-name {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--color-text);
+      line-height: 1.4;
+    }
+
+    .cert-date {
+      font-size: 0.775rem;
+      color: var(--color-text-sub);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 0.15rem;
+      font-weight: 600;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+
+    .edu-major {
+      font-size: 0.825rem;
+      color: var(--color-text-sub);
+      margin-top: 0.15rem;
+    }
+
+    .edu-period {
+      font-size: 0.775rem;
+      color: var(--color-text-sub);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 0.15rem;
+      font-weight: 600;
+    }
+
+    .award-name {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--color-text);
+      line-height: 1.4;
+    }
+
+    .award-org {
+      font-size: 0.8rem;
+      color: var(--color-text-sub);
+      margin-top: 0.15rem;
+    }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    footer {
+      border-top: 1px solid var(--color-divider);
+      color: var(--color-text-sub);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.82rem;
+      background: var(--color-bg-alt);
+    }
+
+    footer a {
+      color: var(--color-text-sub);
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: var(--color-text);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 900px) {
+      :root {
+        --section-gap: 3rem;
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .bottom-grid .bottom-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --section-gap: 2.5rem;
+      }
+
+      .section-animate {
+        opacity: 1;
+        transform: none;
+      }
+
+      body {
+        font-size: 0.9rem;
+      }
+
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .sticky-nav {
+        display: none !important;
+      }
+
+      .nav-inner {
+        padding: 0 1.25rem;
+      }
+
+      .profile-card {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .profile-header-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .profile-info {
+        align-items: center;
+      }
+
+      .profile-contacts {
+        justify-content: center;
+      }
+
+      .skills-list {
+        grid-template-columns: 1fr;
+      }
+
+      .whatido-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-grid .bottom-card:last-child {
+        grid-column: auto;
+      }
+
+      .project-header {
+        padding: 0.875rem 1.1rem;
+      }
+
+      .project-body {
+        padding: 0 1.1rem 0.75rem;
+      }
+
+      .project-summary {
+        padding: 0 1.1rem 0.75rem;
+      }
+    }
+
+    /* ============================================================
+       Print
+       ============================================================ */
+    @page {
+      margin: 15mm 12mm;
+      size: A4;
+    }
+
+    /* Email / Phone 모달 */
+    #emailModal, #phoneModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .email-modal-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 2rem 2.4rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .email-modal-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.7rem;
+    }
+    .email-modal-address {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1.4rem;
+      word-break: break-all;
+    }
+    .email-modal-actions {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+    }
+    .email-modal-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s;
+    }
+    .email-modal-btn:hover { opacity: 0.85; }
+    .email-modal-btn.copy {
+      background: #6366f1;
+      color: #fff;
+    }
+    .email-modal-btn.close-btn {
+      background: var(--color-border);
+      color: var(--color-text);
+    }
+
+    /* ============================================================
+       사이드 목차 (TOC)
+       ============================================================ */
+    #toc {
+      position: fixed;
+      top: 80px;
+      right: calc((100vw - var(--max-width)) / 2 - 200px);
+      width: 152px;
+      display: none;
+      flex-direction: column;
+      gap: 0.15rem;
+      z-index: 100;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1200px) {
+      #toc { display: flex; }
+    }
+
+    #toc.visible {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .toc-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-sub);
+      padding: 0 0 0.5rem 0.75rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .toc-link {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--color-text-sub);
+      text-decoration: none;
+      padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+      border-left: 2px solid transparent;
+      border-radius: 0 4px 4px 0;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-link:hover {
+      color: var(--color-text);
+      background: var(--color-primary-light);
+    }
+
+    .toc-link.active {
+      color: var(--color-primary);
+      font-weight: 600;
+      border-left-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .toc-link.toc-sub {
+      font-size: 0.65rem;
+      padding-left: 1.3rem;
+    }
+
+    @media print {
+      #toc { display: none !important; }
+    }
+
+    @media print {
+      * { box-shadow: none !important; border-color: #ccc !important; }
+      body { font-size: 12px; color: #000; background: #fff; }
+      .sticky-nav, .no-print, .skip-nav, .page-fab { display: none !important; }
+      .project-card { break-inside: avoid; }
+      a { color: #000; text-decoration: underline; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+      .project-body { display: block !important; }
+      .project-toggle { display: none; }
+      .company-projects { display: block !important; max-height: none !important; overflow: visible !important; }
+      .company-show-toggle { display: none !important; }
+      .whatido-grid { display: block; }
+      .whatido-card { margin-bottom: 0.5rem; background: #fff !important; }
+      .section-animate { opacity: 1 !important; transform: none !important; }
+      .page-load-animate { animation: none !important; opacity: 1 !important; }
+      video { display: none !important; }
+    }
+
+    /* ── Page Load Animation ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-load-animate {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-load-animate { animation: none; opacity: 1; }
+    }
+
+    /* ── Project Slider ── */
+    .project-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      margin-top: 8px;
+      background: var(--color-bg-secondary);
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+    .slide {
+      min-width: 100%;
+    }
+    .slide img {
+      width: 100%;
+      display: block;
+      border-radius: 8px 8px 0 0;
+      object-fit: contain;
+      max-height: 300px;
+      background: #f0f0f0;
+    }
+    [data-theme="dark"] .slide img { background: #2a2a2a; }
+    .slide img.is-diagram { max-height: 440px; background: #fff; }
+    [data-theme="dark"] .slide img.is-diagram { background: #fff; }
+    .slide-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-text-sub);
+      padding: 5px 0 6px;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .slider-btn {
+      position: absolute;
+      top: calc(50% - 12px);
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.35);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .slider-btn:hover { background: rgba(0,0,0,0.6); }
+    .slider-prev { left: 8px; }
+    .slider-next { right: 8px; }
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 0 8px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dot.active { background: var(--color-primary); }
+
+    /* Skip Navigation */
+    .skip-nav {
+      position: absolute;
+      top: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-primary);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.875rem;
+      z-index: 1001;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-nav:focus {
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <a href="#about" class="skip-nav">본문 바로가기</a>
+
+  <!-- ============================================================
+       Sticky Nav
+       ============================================================ -->
+  <nav class="sticky-nav page-load-animate" role="navigation" aria-label="주요 섹션">
+    <div class="nav-inner">
+      <a href="https://95jinhong.github.io" class="nav-logo">박진홍</a>
+      <span class="nav-spacer"></span>
+      <a href="#about" class="nav-link" data-section="about">소개</a>
+      <a href="#skills" class="nav-link" data-section="skills">기술</a>
+      <a href="#competencies" class="nav-link" data-section="competencies">역량</a>
+      <a href="#experience" class="nav-link" data-section="experience">경력</a>
+      <a href="#certifications" class="nav-link" data-section="certifications">자격증</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="명암 모드 전환">
+        <!-- 달 아이콘 (라이트 모드일 때 표시) -->
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <!-- 태양 아이콘 (다크 모드일 때 표시) -->
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         Profile Header + About (통합 카드)
+         ============================================================ -->
+    <section id="profile" class="page-load-animate" style="animation-delay:0.2s">
+      <div class="container">
+        <div class="profile-card" id="about">
+          <!-- 프로필 헤더 -->
+          <div class="profile-header-row">
+            <img class="profile-photo" src="assets/profile_photo.jpg" alt="박진홍 프로필 사진">
+            <div class="profile-info">
+              <div class="profile-title-group">
+                <h1 class="profile-name">박진홍</h1>
+                <p class="profile-role">DevOps Engineer · <span class="profile-career-badge">총 경력 5년 10개월</span></p>
+              </div>
+              <p class="profile-tagline" style="margin-bottom:0;">안정적인 인프라와 자동화된 배포 파이프라인으로 개발팀의 속도와 신뢰성을 높이는 DevOps Engineer입니다.</p>
+              <div class="profile-contacts" style="margin-bottom:0;">
+            <a href="#" class="contact-link" onclick="event.preventDefault();document.getElementById('emailModal').style.display='flex'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email
+            </a>
+            <a href="#" class="contact-link" onclick="event.preventDefault();document.getElementById('phoneModal').style.display='flex'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127 1.024.382 2.03.76 3a2 2 0 01-.45 2.11L6.27 7.9A16 16 0 0016.1 17.73l1.08-1.08a2 2 0 012.11-.45c.97.378 1.976.633 3 .76A2 2 0 0122 16.92z"/></svg>
+              Phone
+            </a>
+            <a href="https://github.com/95jinhong" class="contact-link" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/devopsengineer-jinhongpark" class="contact-link" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 구분선 -->
+          <hr class="profile-divider">
+
+          <!-- 소개 본문 -->
+          <div class="about-paragraphs">
+            <p>5년 경력의 DevOps 엔지니어로, AWS·Naver Cloud와 온프레미스 및 VMware 환경에서 Kubernetes 기반 인프라를 설계·구축·운영해 왔습니다. IaC(Terraform)와 GitOps(ArgoCD)로 배포 일관성을 높이고, 오픈소스 솔루션을 직접 평가·선택·운영하는 방식을 선호합니다.</p>
+            <p>비브로스(똑닥)에서 EKS 기반 인프라를 Terraform·ArgoCD·GitHub Actions로 자동화하며, SaaS→OSS 전환과 ARM(Graviton) 이전으로 비용 구조를 개선하고, 위협 탐지·대응 자동화와 통합 Observability 체계를 구축·운영하고 있습니다.</p>
+            <p>개발자가 인프라 세부 사항을 몰라도 셀프서비스로 배포할 수 있는 표준화된 파이프라인과 운영 체계 구축을 지향합니다. 장애 예방·자동화·비용 효율화를 통해 조직의 개발 속도와 운영 안정성을 동시에 높이는 것이 제가 추구하는 DevOps입니다.</p>
+            <div class="about-highlight">
+              <p><strong>업무 성향:</strong> 새로운 기술 도입 시 PoC와 비교 검증을 선행하고, 데이터 기반으로 팀·경영진과 합의를 이끌어낸 뒤 적용합니다. Helm 차트 표준화, 재사용 워크플로우, 운영 가이드 등 팀이 일관되게 따를 수 있는 체계 구축을 중시하며, 기존 시스템의 비용·성능·안정성을 지속 개선하는 업무를 선호합니다.</p>
+            </div>
+            <div class="about-highlight about-highlight--interest">
+              <p><strong>현재 관심 방향:</strong> LLM Gateway와 AI Agent를 인프라 운영에 어떻게 활용할지에 관심을 두고 있습니다. IAM 최소권한·DB 접속기록 등 분기 보안 점검을 Claude 스킬로 자동화했고, 수동 인프라 작업 티켓을 사내 플랫폼 '배럭'으로 전환해 개발자 셀프서비스를 넓히는 등 반복 업무 자동화를 계속 확장하고 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         기술 스택
+         ============================================================ -->
+    <section id="skills" class="section-animate">
+      <div class="container">
+        <h2 class="section-title">🛠 기술 스택</h2>
+        <hr class="section-divider">
+        <div class="skills-list">
+          <div class="skill-strip">
+            <div class="skill-strip-label">
+              <span class="skill-strip-icon">☁️</span>
+              <span class="skill-strip-name">Cloud &amp; Infra</span>
+            </div>
+            <div class="skill-strip-chips">
+              <span class="skill-chip">AWS</span>
+              <span class="skill-chip">Naver</span>
+              <span class="skill-chip">VMware</span>
+              <span class="skill-chip">Proxmox</span>
+              <span class="skill-chip">Kubernetes</span>
+              <span class="skill-chip">Helm</span>
+              <span class="skill-chip">Karpenter</span>
+              <span class="skill-chip">Bedrock AgentCore</span>
+            </div>
+          </div>
+          <div class="skill-strip">
+            <div class="skill-strip-label">
+              <span class="skill-strip-icon"><i class="devicon-terraform-plain colored"></i></span>
+              <span class="skill-strip-name">IaC / CI·CD</span>
+            </div>
+            <div class="skill-strip-chips">
+              <span class="skill-chip">Terraform</span>
+              <span class="skill-chip">Ansible</span>
+              <span class="skill-chip">GitHub Actions</span>
+              <span class="skill-chip">Argo Project</span>
+              <span class="skill-chip">GitLab</span>
+              <span class="skill-chip">Harbor</span>
+              <span class="skill-chip">Nexus</span>
+            </div>
+          </div>
+          <div class="skill-strip">
+            <div class="skill-strip-label">
+              <span class="skill-strip-icon"><i class="devicon-prometheus-original colored"></i></span>
+              <span class="skill-strip-name">Observability</span>
+            </div>
+            <div class="skill-strip-chips">
+              <span class="skill-chip">Prometheus</span>
+              <span class="skill-chip">Grafana</span>
+              <span class="skill-chip">Thanos</span>
+              <span class="skill-chip">OpenTelemetry</span>
+              <span class="skill-chip">Loki</span>
+              <span class="skill-chip">Tempo</span>
+              <span class="skill-chip">Alloy</span>
+              <span class="skill-chip">EFK</span>
+              <span class="skill-chip">OpenSearch</span>
+            </div>
+          </div>
+          <div class="skill-strip">
+            <div class="skill-strip-label">
+              <span class="skill-strip-icon"><i class="devicon-apachekafka-original"></i></span>
+              <span class="skill-strip-name">Data / Message</span>
+            </div>
+            <div class="skill-strip-chips">
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">MySQL</span>
+              <span class="skill-chip">Redis</span>
+              <span class="skill-chip">Kafka</span>
+              <span class="skill-chip">RabbitMQ</span>
+            </div>
+          </div>
+          <div class="skill-strip">
+            <div class="skill-strip-label">
+              <span class="skill-strip-icon">🔐</span>
+              <span class="skill-strip-name">Security</span>
+            </div>
+            <div class="skill-strip-chips">
+              <span class="skill-chip">NetBird</span>
+              <span class="skill-chip">OpenVPN</span>
+              <span class="skill-chip">SonarQube</span>
+              <span class="skill-chip">Keycloak</span>
+              <span class="skill-chip">Trivy</span>
+              <span class="skill-chip">WAF</span>
+              <span class="skill-chip">Security Hub</span>
+            </div>
+          </div>
+          <div class="skill-strip">
+            <div class="skill-strip-label">
+              <span class="skill-strip-icon">💻</span>
+              <span class="skill-strip-name">Language / ETC</span>
+            </div>
+            <div class="skill-strip-chips">
+              <span class="skill-chip">Go</span>
+              <span class="skill-chip">Istio</span>
+              <span class="skill-chip">Infisical</span>
+              <span class="skill-chip">AI-DLC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         주요 역량
+         ============================================================ -->
+    <section id="competencies" class="section-animate">
+      <div class="container">
+        <h2 class="section-title">🔧 주요 역량</h2>
+        <hr class="section-divider">
+        <div class="whatido-grid">
+          <div class="whatido-card">
+            <span class="whatido-icon">⚡</span>
+            <h4 class="whatido-title">비용 최적화</h4>
+            <p class="whatido-desc">SaaS→OSS 전환, ARM 이전, Karpenter 노드풀 전략으로 인프라 비용 구조를 개선합니다</p>
+          </div>
+          <div class="whatido-card">
+            <span class="whatido-icon">🔒</span>
+            <h4 class="whatido-title">서비스 보안</h4>
+            <p class="whatido-desc">클라우드 GuardDuty, WAF, IAM, VPN, K8s 보안 설계 및 탐지 시스템을 구축·운영합니다</p>
+          </div>
+          <div class="whatido-card">
+            <span class="whatido-icon">📊</span>
+            <h4 class="whatido-title">통합 Observability</h4>
+            <p class="whatido-desc">Prometheus·Thanos·Grafana로 메트릭-로그-트레이스를 단일 관제 체계로 통합합니다</p>
+          </div>
+          <div class="whatido-card">
+            <span class="whatido-icon">🚀</span>
+            <h4 class="whatido-title">배포 자동화</h4>
+            <p class="whatido-desc">Terraform·ArgoCD·GitHub Actions로 GitOps 기반 무중단 배포와 셀프서비스 파이프라인을 구축합니다</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         경력 사항
+         ============================================================ -->
+    <section id="experience" class="section-animate">
+      <div class="container">
+        <h2 class="section-title">💼 경력 사항</h2>
+        <hr class="section-divider">
+
+        <!-- ── 비브로스(똑닥) ── -->
+        <div class="company-block" id="company-ddocdoc">
+          <div class="company-header">
+            <img src="assets/ddocdoc-icon.png" alt="비브로스(똑닥) 로고" class="company-icon">
+            <h3 class="company-name">비브로스 (똑닥) <span class="company-desc">누적 가입자 1,000만명 · MAU 200만명 헬스케어 O2O 플랫폼</span></h3>
+          </div>
+          <p class="company-meta">DevOps Engineer &nbsp;|&nbsp; 2022.12 ~ 현재 <span class="company-duration">4년</span></p>
+          <p class="company-env">EKS 멀티 클러스터·Terraform·ArgoCD 기반 GitOps 인프라 운영. 사내 인프라 플랫폼(배럭) 구축, Blue-Green 무중단 업데이트, OSS 관측 전환과 ARM·Spot 조합을 통한 인프라 비용 20% 절감, SLO·보안 자동화 주도.</p>
+
+          <button class="company-show-toggle" onclick="toggleCompany('company-ddocdoc')">
+            <span class="toggle-text">프로젝트 접기</span> ▾
+          </button>
+          <div class="company-projects">
+          <!-- 5-7d 배럭 -->
+          <div class="project-card open" id="proj-5-7d">
+            <button class="project-header" onclick="toggleProject('proj-5-7d')" aria-expanded="true" aria-controls="proj-5-7d-body">
+              <h4 class="project-title">사내 인프라 플랫폼 '배럭' 구축 및 운영</h4>
+              <div class="project-meta">
+                <span class="project-period">2026</span>
+                <a href="https://boostbrothers.github.io/2026-10-05-devops-barracks-platform" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">기술블로그 ↗</a>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">티켓 → 셀프서비스</span>
+              <span class="achievement-tag tag-performance">요청 처리 약 1일 → 6~9분</span>
+              <span class="achievement-tag tag-opensource">오픈 이후 137건 처리</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>서버 배포·Kafka 토픽·AWS 권한 같은 인프라 요청을 Jira 티켓으로 받아 운영자가 직접 코드를 고치고 배포했습니다. 운영자가 처리하는 구조라 진행 상황은 티켓 댓글·DM으로만 공유됐고, 처리 속도는 운영자 일정에 따라 5분에서 하루 이상까지 달라졌으며, 처리할 수 있는 범위도 담당자의 도메인 지식에 묶여 있었습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>통제:</strong> 신청 경로를 열되 잘못된 변경은 운영에 반영되지 않아야 함.</li>
+                  <li><strong>공존:</strong> ArgoCD(약 400개 앱)·Terraform 위에 배포 권한을 가진 시스템을 늘리지 않아야 함.</li>
+                  <li><strong>사용성:</strong> 인프라를 모르는 비개발자·개발자 모두 신청할 수 있어야 함.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>2주 PoC:</strong> AI-DLC로 설계 5시간·코드 8일, 단독 개발(React·Go·PostgreSQL).</li>
+                  <li><strong>컨트롤러로서의 플랫폼:</strong> 배럭은 신청·승인·추적만 맡고, 실제 배포 자동화는 배럭이 아닌 기존 GitHub Actions·ArgoCD가 수행.</li>
+                  <li><strong>신청 항목:</strong> 서버(API·Consumer·Batch)·피크타임 스케일, Kafka 토픽·ACL·커넥터, AWS·MongoDB 접근 권한(IRSA)을 유형별 폼으로 신청.</li>
+                  <li><strong>이후 고도화(진행 중):</strong> 초기 2주 피드백 40여 건 반영 후, 배포·배치 모니터링과 운영 지표로 Observability를 구성하고 AI Agent로 인프라 신청·운영 질문을 대화로 처리하는 기능을 붙이는 중.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><strong>속도:</strong> <span class="kpi-highlight">인프라 요청 처리 약 1일 → 6~9분</span> — 신청부터 완료까지 월별 중앙값(9월 9.2분 → 11월 5.8분)</li>
+                  <li><strong>사용량:</strong> <span class="kpi-highlight">오픈 이후 137건 처리</span>(2026.11 기준)</li>
+                  <li><strong>운영:</strong> 운영자의 일이 코드 작성·배포에서 PR 판단으로 바뀌고, 이력이 한곳에 남아 인수인계가 쉬워짐</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-barracks">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <a href="assets/project_barracks/shot-login.png" target="_blank" rel="noopener noreferrer"><img src="assets/project_barracks/shot-login.png" alt="배럭 첫 화면 — 인프라 신청부터 승인 · 배포까지 한곳에서" loading="lazy" class="is-diagram"></a>
+                      <p class="slide-caption">배럭 첫 화면 — 인프라 신청부터 승인 · 배포까지 한곳에서</p>
+                    </div>
+                    <div class="slide">
+                      <a href="assets/project_barracks/architecture.png" target="_blank" rel="noopener noreferrer"><img src="assets/project_barracks/architecture.png" alt="배럭 아키텍처 — 신청 · 승인 · 추적만, 배포는 기존 파이프라인" loading="lazy" class="is-diagram"></a>
+                      <p class="slide-caption">배럭 아키텍처 — 신청 · 승인 · 추적만, 배포는 기존 파이프라인</p>
+                    </div>
+                    <div class="slide">
+                      <a href="assets/project_barracks/barracks_outcome.png" target="_blank" rel="noopener noreferrer"><img src="assets/project_barracks/barracks_outcome.png" alt="오픈 이후 성과 — 처리 시간 · 처리 건수 · 피드백 반영(2026.11 기준)" loading="lazy" class="is-diagram"></a>
+                      <p class="slide-caption">오픈 이후 성과 — 처리 시간 · 처리 건수 · 피드백 반영(2026.11 기준)</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-barracks',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-barracks', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-barracks',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-barracks',1)"></span>
+                    <span class="dot" onclick="slideTo('slider-barracks',2)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-7c AgentCore · OTel -->
+          <div class="project-card open" id="proj-5-7c">
+            <button class="project-header" onclick="toggleProject('proj-5-7c')" aria-expanded="true" aria-controls="proj-5-7c-body">
+              <h4 class="project-title">AWS Bedrock AgentCore 운영 및 OTel 기반 Grafana 통합 모니터링</h4>
+              <div class="project-meta">
+                <span class="project-period">2026</span>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-performance">기술 검토 → 운영 반영 약 1주</span>
+              <span class="achievement-tag tag-infra">LLM 기능 4종 운영</span>
+              <span class="achievement-tag tag-opensource">메트릭 → 트레이스 → 로그 한 동선</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>리뷰 감성분석·요약, 상담 태그·CS 답변 추천 같은 LLM 기능을 AWS Bedrock AgentCore에서 운영하게 됐지만, AWS 기본 관측은 사내 Grafana 체계와 분리되어 있어 장애 원인·비용·응답 품질을 한곳에서 볼 수 없었습니다. 에이전트 개발은 백엔드 개발자가 맡고, 저는 인프라 구성·배포와 관측 체계를 맡아 함께 진행했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>평가와 관측의 분리:</strong> 품질 평가는 CloudWatch에서만 동작해, 사내 스택으로만 보내면 평가 기능을 잃음.</li>
+                  <li><strong>끊긴 추적:</strong> 호출 서버 → 프록시 → Runtime → 모델 호출이 서로 다른 트레이스로 남아 잘못된 응답 한 건을 끝까지 따라갈 수 없음.</li>
+                  <li><strong>지표 표준 부재:</strong> Python 서비스 지표 이름이 사내 표준(Node)과 달라 공통 대시보드·알림을 쓸 수 없음.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>인프라 코드화:</strong> Runtime·IAM·ECR 등 AgentCore 인프라를 Terraform으로 일원화해 관리.</li>
+                  <li><strong>평가 운영:</strong> 평가 기준(골든셋·온라인 평가)은 백엔드 개발자가 설계, 저는 주간 배치 평가를 Argo CronWorkflow로 자동화·실패 시 Slack 알림.</li>
+                  <li><strong>메트릭 표준화:</strong> Python OTel 메트릭 모듈로 HTTP·런타임 지표 이름을 Node 표준에 맞춰 공통 대시보드·에러율 알림에 편입.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><strong>속도:</strong> <span class="kpi-highlight">기술 검토 → 운영 반영 약 1주</span> — 이후 LLM 기능 4종을 같은 구성으로 운영</li>
+                  <li><strong>원인 분석:</strong> 메트릭 이상 → 트레이스 → 로그 원문(trace_id로 연결)으로 이어지는 추적 동선 확보</li>
+                  <li><strong>비용:</strong> <span class="kpi-highlight">모델 토큰이 비용의 80~95%</span> — 실측으로 확인, 기존 리소스 활용 및 비용 추적</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-agentcore">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <a href="assets/project_agentcore/agentcore_arch.png" target="_blank" rel="noopener noreferrer"><img src="assets/project_agentcore/agentcore_arch.png" alt="AgentCore 운영 구성 — 요청 흐름 · Terraform 일원화 · 관측 동선" loading="lazy" class="is-diagram"></a>
+                      <p class="slide-caption">AgentCore 운영 구성 — 요청 흐름 · Terraform 일원화 · 관측 동선</p>
+                    </div>
+                    <div class="slide">
+                      <a href="assets/project_agentcore/agentcore_weekly_eval.png" target="_blank" rel="noopener noreferrer"><img src="assets/project_agentcore/agentcore_weekly_eval.png" alt="주간 커스텀 평가 — 기존 배치로 매주 채점해 품질 개선" loading="lazy" class="is-diagram"></a>
+                      <p class="slide-caption">주간 커스텀 평가 — 기존 배치로 매주 채점해 품질 개선</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-agentcore',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-agentcore', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-agentcore',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-agentcore',1)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-7b AI 간식대장 -->
+          <div class="project-card open" id="proj-5-7b">
+            <button class="project-header" onclick="toggleProject('proj-5-7b')" aria-expanded="true" aria-controls="proj-5-7b-body">
+              <h4 class="project-title">AI 활용 사내 서비스 구축 (간식대장)</h4>
+              <div class="project-meta">
+                <span class="project-period">2026</span>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">MVP 개발</span>
+              <span class="achievement-tag tag-opensource">바이브코딩</span>
+              <span class="achievement-tag tag-performance">투표 시스템</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>사내 간식 주문을 수작업으로 요청·처리하고 있어 매주 반복되는 운영 비효율이 누적되었고, 여러 직원의 간식 도입 요청을 취합할 방법이 없었습니다. AI 도구를 활용한 빠른 자동화로 반복 업무를 줄이고 복지 운영을 개선할 기회로 판단했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li>투표 동시성 충돌 가능성: 다수 사용자가 같은 시점에 투표할 경우 집계 정합성이 깨질 수 있음. 추가 인프라 없이도 동시성을 안전하게 제어할 방안 필요.</li>
+                  <li>비개발자 유지보수 제약: 담당자가 바뀌어도 운영이 이어져야 하므로, 개발자가 아닌 운영자도 데이터를 직접 확인·수정할 수 있어야 함. 일반 DB는 학습 비용·접근 권한이 진입장벽.</li>
+                  <li><strong>MVP 속도 ↔ 견고성의 트레이드오프:</strong> 단기간 내 배포 가능한 단순함과 이후에도 재사용 가능한 구조를 동시 만족 필요. 과한 설계는 일정 초과, 과소 설계는 유지보수 불가.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>바이브코딩 + Claude 기반 MVP:</strong> 프레임워크 선택·DB 설계부터 시작하는 전통적 접근은 일정상 불가능. Claude 프롬프트(Skill·Hook) 기반 반복 생성·검증으로 빠르게 동작 가능한 수준까지 도달.</li>
+                  <li>Excel 데이터 저장 (vs RDB): 사용자·데이터 규모가 작고 비개발자 운영자가 직접 다뤄야 하는 요구사항 고려. 트랜잭션 성능보다 접근성이 중요한 맥락이라 Excel 채택.</li>
+                  <li>인메모리 락 (vs 분산 락·DB 트랜잭션): 단일 인스턴스 내 동시성만 다루면 되는 규모라 Redis/DB 락은 과잉. 인메모리 락으로 구현 단순화 + 충돌 회피.</li>
+                  <li>상품 정보 크롤링 자동화: 운영자가 매 회차 수기 입력하는 부담을 제거하기 위해 외부 상품 페이지 자동 수집 경로 설계.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li>Claude 기반 프롬프트 아키텍처(Skill·Hook) 설계 및 <strong>바이브코딩</strong>으로 백엔드·프론트엔드 일괄 구성하여 MVP 신속 완성.</li>
+                  <li>인메모리 락으로 투표 요청을 직렬화하여 동시 요청 상황에서도 집계 정합성 확보.</li>
+                  <li>Excel 기반 데이터베이스 구조 설계로 운영자가 시트 편집만으로 회차·상품·한도 직접 관리 가능.</li>
+                  <li>매주 회차 자동 생성과 주문 집계 파이프라인 구성으로 운영 부담 최소화.</li>
+                  <li>외부 상품 페이지 크롤링으로 상품명·이미지 자동 수집하여 등록 과정 간소화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">바이브코딩으로 6시간 만에 MVP 구성 완료</span> — 기획부터 배포까지</li>
+                  <li><span class="kpi-highlight">투표 기반 간식 구매 자동화</span>로 수작업 요청·처리 업무 시간 절감</li>
+                  <li>비개발자 운영자가 직접 회차·상품 관리 가능한 유지보수 구조 정착</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-snack">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_snack/bbros_snack1.png" alt="로그인 화면" loading="lazy">
+                      <p class="slide-caption">로그인 화면</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_snack/bbros_snack2.png" alt="상품 선택" loading="lazy">
+                      <p class="slide-caption">상품 선택</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_snack/bbros_snack3.png" alt="상품 주문" loading="lazy">
+                      <p class="slide-caption">상품 주문 (메인)</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_snack/bbros_snack5.png" alt="주문 완료 · 알림 발송" loading="lazy">
+                      <p class="slide-caption">주문 완료 · 알림 발송</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_snack/bbros_snack4.png" alt="투표 랭킹" loading="lazy">
+                      <p class="slide-caption">투표 랭킹</p>
+                    </div>
+                    <div class="slide">
+                      <video
+                        src="assets/project_snack/snack.mp4"
+                        controls
+                        muted
+                        playsinline
+                        style="width:100%;display:block;object-fit:contain;max-height:300px;background:#f0f0f0;border-radius:8px 8px 0 0;"
+                      ></video>
+                      <p class="slide-caption">서비스 시연 영상</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-snack',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-snack', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-snack',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-snack',1)"></span>
+                    <span class="dot" onclick="slideTo('slider-snack',2)"></span>
+                    <span class="dot" onclick="slideTo('slider-snack',3)"></span>
+                    <span class="dot" onclick="slideTo('slider-snack',4)"></span>
+                    <span class="dot" onclick="slideTo('slider-snack',5)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-7a Proxmox -->
+          <div class="project-card open" id="proj-5-7a">
+            <button class="project-header" onclick="toggleProject('proj-5-7a')" aria-expanded="true" aria-controls="proj-5-7a-body">
+              <h4 class="project-title">사내 Proxmox 가상화 플랫폼 도입</h4>
+              <div class="project-meta">
+                <span class="project-period">2026</span>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">Hyper-V → KVM 전환</span>
+              <span class="achievement-tag tag-infra">가용성 확대</span>
+              <span class="achievement-tag tag-cost">성능 및 비용 개선</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>기존 Windows Hyper-V 기반 사내 가상화 장비의 성능 한계와 확장성·유지보수 부담이 누적되었고, 메모리 시세 급등으로 서버 증설 단가가 수 배 상승해 하드웨어 증설만으로 해결하기 어려운 상황이었습니다. 기존 자원을 재활용하면서도 확장성·관리성을 동시에 확보할 수 있는 소프트웨어 기반 대안이 필요했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li>혼재된 네트워크 요구사항: 사내 여러 레거시 서비스가 서로 다른 통신 정책(인터넷 차단·브로드캐스트 허용·격리 통신 등)을 요구해, 단일 플랫폼 위에서 격리와 상호 통신을 동시에 만족시킬 네트워크 설계 필요.</li>
+                  <li>스토리지 계층의 역할 분리: 런타임 성능·공유 접근성·백업 복구 속도 동시 고려 필요, 단일 스토리지로 묶으면 한 영역 장애가 전체로 번질 위험 존재.</li>
+                  <li><strong>단일 관리 콘솔에서의 다중 물리장비 통합 운영:</strong> 여러 물리 서버를 개별 접속·관리할 경우 운영 부담이 증가하므로, 하나의 관리 콘솔에서 다수 노드를 클러스터로 묶어 가상머신·스토리지·네트워크를 일괄 제어할 수 있는 플랫폼 필요.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>Proxmox VE 채택 (vs VMware, OpenStack):</strong> 라이선스 비용 없이 KVM·LXC·클러스터·UI 통합 관리를 제공해 사내 규모에 적합. VMware는 비용·락인 부담, OpenStack은 운영 복잡도 과잉으로 판단.</li>
+                  <li>기존 하드웨어 재활용 (vs 신규 서버 구매): 메모리 시세 급등기에 신규 구매는 비용 효율이 크게 악화. 기존 데스크톱 PC를 서버 케이스로 이관해 초기 투자 최소화.</li>
+                  <li>스토리지 다층 구성 (LVM + NAS + Backup Server → S3): Host 런타임은 LVM으로 성능 확보, VM 디스크는 NAS 공유로 이동·복제 용이, 백업은 Backup Server 경유 S3 복제로 DR까지 포함. 단일 스토리지로 묶지 않아 장애 격리.</li>
+                  <li>Bridge·NAT·VLAN 혼합 네트워크: 서비스별 요구에 맞춰 네트워크 모드 분리, VLAN으로 통신 정책 차등 적용. 단일 네트워크 통합 대안은 보안·장애 전파 리스크로 배제.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li>기존 데스크톱 PC를 서버 케이스로 이관 후 <strong>Proxmox VE 설치 및 클러스터 구성</strong> 완료, 노드 간 HA 기반 관리 체계 확보.</li>
+                  <li>Bridge·NAT·Host 모드 혼합과 다중 VLAN 구성으로 서비스별 통신 정책(격리·브로드캐스트 허용·인터넷 차단 등) 개별 적용.</li>
+                  <li>Host는 LVM, VM 디스크는 NAS 공유, 백업은 Backup Server → AWS S3 복제로 이어지는 다층 스토리지 구조 설계·구축.</li>
+                  <li>정기 스냅샷과 S3 복제 결합으로 클러스터 간 빠른 복제 체계 구축, 장애 시 VM 단위 복원 가능 구성.</li>
+                  <li>OpenTelemetry 기반 메트릭 수집과 Grafana 대시보드·Slack 알림 연동으로 장애·리소스 임계치 조기 탐지.</li>
+                  <li>사내 인증서 기반 도메인 구성으로 검증된 사용자만 Proxmox UI 접근 가능하도록 제한.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">추가 서버 구매 없이 기존 대비 40% 이상 VM 증설 가능</span> — 기존 하드웨어 재활용 기준</li>
+                  <li><span class="kpi-highlight">신규 서버 세팅 시간 약 30분 → 약 1분 (97% 단축)</span> — 수동 OS 설치·초기 설정 대비 VM 복제 활용</li>
+                  <li>AWS S3 백업 전략으로 클러스터 간 빠른 복제·DR 경로 확보</li>
+                  <li>약 50개 VM 통합 운영 중 — 부서별 독립 워크로드 환경 제공</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-proxmox">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_proxmox/proxmox_arch_v1.png" alt="Proxmox 구성 설계" loading="lazy">
+                      <p class="slide-caption">Proxmox 구성 설계</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_proxmox/proxmox_grafana.png" alt="Grafana 기반 모니터링 (OTel) 예시" loading="lazy">
+                      <p class="slide-caption">Grafana 기반 모니터링 (OTel) 예시</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-proxmox',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-proxmox', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-proxmox',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-proxmox',1)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-1 -->
+          <div class="project-card open" id="proj-5-1">
+            <button class="project-header" onclick="toggleProject('proj-5-1')" aria-expanded="true" aria-controls="proj-5-1-body">
+              <h4 class="project-title">인프라 아키텍처 고도화 및 비용 절감</h4>
+              <div class="project-meta">
+                <span class="project-period">2025</span>
+                <a href="https://boostbrothers.github.io/2023-11-01-infra-karpenter-migration" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">기술블로그 ↗</a>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-cost">ARM(Graviton) 적용</span>
+              <span class="achievement-tag tag-cost">Karpenter 도입</span>
+              <span class="achievement-tag tag-cost">비용 20% 절감</span>
+              <span class="achievement-tag tag-cost">Spot 도입</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>서비스 확장에 따른 EKS 노드 수요 증가로 월 인프라 비용이 지속 상승하는 상황이었고, 리전 제약으로 이전 세대 인스턴스 운영이 강제되어 가격 대비 성능 열세가 누적되었습니다. SaaS 기반 Observability는 사용량 대비 고정 비용 비중이 커 비용 구조 전반의 재설계가 필요했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>Spot 가용성 ↔ 비용의 균형점:</strong> 상시 서비스 트래픽이 존재해 100% On-demand는 비용 비효율, 100% Spot은 AWS Interruption 시 drain 과정에서 Probe 연결 지연 리스크 존재. 두 극단 사이 허용 가능한 가용성 기준 설정이 핵심 고민.</li>
+                  <li><strong>ARM 전환의 경계선:</strong> ARM 빌드 시 일부 라이브러리·3rd-party 바이너리의 ARM 지원 여부 검증 필요, 빌드 파이프라인(멀티아키텍처 빌드·캐시·이미지 태깅)의 정상 동작 검증 요구. "어디까지 ARM으로, 어디는 x86으로 남길 것인가" 판단 필요.</li>
+                  <li>운영 리스크 없는 전환 경로: 멀티테넌트 EKS에 여러 서비스가 혼재된 환경에서 노드풀 CPU Type 전환의 단계화·롤백 가능성·회귀 검증 기준(메트릭·트레이스) 설계 필요.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>Karpenter 채택 (vs Cluster Autoscaler):</strong> 기존 CA는 노드 그룹 단위 확장으로 서비스별 인스턴스 다양성 수용 불가. Beta부터 PoC로 NodePool 기반 혼합 인스턴스·빠른 스케일 아웃·Spot 중단 선제 감지를 검증해 채택.</li>
+                  <li>SaaS → OSS 전환: Grafana Stack+Thanos/Loki/Tempo PoC로 연관 조회·장기 보존·쿼리 성능 검증. 절감 규모·전환 리스크·운영 부담을 수치화해 내부 승인 확보.</li>
+                  <li>On-demand : Spot = 1 : 9: Interruption 장애 학습을 반영, 상시 트래픽 구간의 최소 안정성은 On-demand로 확보하고 피크에는 Spot을 최대 활용. NodePool별 Spot 리밸런싱 허용/불허 분리.</li>
+                  <li>ARM 혼합 전략: 제어 가능 영역(앱·CI Runner·주요 노드풀)은 ARM, ARM 미지원·베타 3rd-party는 x86 전용 노드풀로 격리.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li>Affinity/TopologySpread로 On-demand 우선 배포 유도, Graceful Shutdown·PreStop·Probe를 앱/인프라 양단 동시 적용, Karpenter Spot 중단 이벤트 기반 선제적 drain으로 Spot 환경 안정화.</li>
+                  <li><strong>멀티아키텍처 이미지 빌드(x86+ARM) 후 노드풀 CPU Type 변경으로 무중단 순차 전환</strong>, Self-hosted Runner Golden Image도 ARM으로 재구성.</li>
+                  <li><strong>Karpenter NodePool을 3종(API · Kafka Consumer · Argo Workflow)</strong>으로 분리하여 워크로드별 스케줄링 정책 차등 적용, GitHub Reusable Workflow로 CI 파이프라인 표준화.</li>
+                  <li>Observability(Grafana Stack + Thanos · Loki · Tempo)와 개발 툴 포함 주요 SaaS를 OSS로 포괄 전환.</li>
+                  <li>Karpenter Spot에 RI/Savings Plan 병행 적용으로 장기 보장 가격과 Spot 가변 가격을 혼합한 비용 구조 다각화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">인프라 전체 월 비용 20% 절감</span> — 도입 전후 기준, SaaS→OSS · ARM · Spot 조합 효과</li>
+                  <li><span class="kpi-highlight">Observability 비용 70% 절감</span> — SaaS → Grafana Stack OSS 전환 기준</li>
+                  <li>피크타임 노드 확보 시간 단축 — Karpenter 도입으로 CA 대비 스케일 아웃 응답 시간 감소</li>
+                  <li>Lambda/Batch 이관으로 상시 유휴 노드 제거 — 서버리스·배치 워크로드 분리</li>
+                  <li>비용 누수 선제 탐지 사례 — 특정 리소스 비용 급증 패턴을 자체 모니터링으로 조기 탐지·조치</li>
+                  <li>리소스 라이프사이클 자동화 — CloudWatch · S3 · ECR 보존 정책 정비로 누적 비용 감소</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-2 -->
+          <div class="project-card open" id="proj-5-2">
+            <button class="project-header" onclick="toggleProject('proj-5-2')" aria-expanded="true" aria-controls="proj-5-2-body">
+              <h4 class="project-title">AWS 보안 서비스를 활용한 위협 탐지 및 대응 자동화</h4>
+              <span class="project-period">2025</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-security">보안 대응 속도 개선</span>
+              <span class="achievement-tag tag-security">크롤링/SQL 공격 요청량 감소</span>
+              <span class="achievement-tag tag-security">암호화</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>보안 탐지·분석·보고가 수작업 중심이라 대응 리드타임이 길고 누락 위험이 존재했습니다. 동시에 코드 및 CI 환경변수에 암호화되지 않은 민감정보가 산재해 있어, 탐지 자동화와 민감정보 관리 체계를 함께 정비할 필요가 있었습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li>탐지 신호 노이즈 vs 실제 위협 구분: GuardDuty 활성화 초기, 레거시 서비스의 오래된 정책(퍼블릭 S3 접근·비인가 IP의 API 접근 등)이 대규모 탐지로 이어져 실제 위협과 예외 처리 대상을 구분할 기준 부재. 또한 GuardDuty 보고서 보존 기간(최대 90일)이 짧아 장기 추세 분석 어려움.</li>
+                  <li><strong>WAF 규칙 정밀도 — 오탐 vs 과소 탐지의 균형:</strong> 규칙이 너무 엄격하면 정상 트래픽도 Block되어 서비스 장애로 이어질 수 있고, 너무 느슨하면 공격 탐지 효과 부재. 서비스 유형별 트래픽 특성을 반영한 규칙 적용 순서와 예외 범위를 사전 확정 어려움.</li>
+                  <li>보안 데이터의 외부 노출 리스크: 탐지 이벤트 자동 분석에 외부 AI/LLM을 활용하면 보안 데이터가 서비스 경계 밖으로 유출될 가능성 존재. AWS 환경 내 폐쇄 파이프라인 구성 필요.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>Amazon Q 채택 (vs 외부 LLM/GPT API):</strong> 보안 이벤트 데이터를 외부 서비스에 노출하지 않고 AWS 환경 내에서 분석·리포트 자동 생성. 외부 LLM API는 보안 데이터 외부 전송 리스크로 배제.</li>
+                  <li>GuardDuty + Security Hub 통합 파이프라인: GuardDuty 단독으로는 보존 기간 제한·크로스 서비스 연동 한계 존재. Security Hub를 통합 허브로 두고 S3 장기 저장 + Amazon Q Agent 자동 분석 구조로 설계.</li>
+                  <li>WAF 단계적 적용 (Count → Block): 초기 Block 즉시 적용은 정상 트래픽 차단 리스크가 커, Count 모드로 탐지 로그 수집 후 오탐 범위 확인·예외 룰 구성 완료 시 Block 전환하는 방식 채택.</li>
+                  <li>Secret 체계 전환 (GitHub 평문 → Parameter Store + ExternalSecret): 코드·CI 환경변수에 평문 노출된 민감정보를 Parameter Store로 이관. 네이밍 룰 설계 후 ExternalSecret으로 K8s 연동, 로컬 개발 환경은 Infisical로 분리.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li>GuardDuty → Security Hub 통합으로 탐지 이벤트를 S3에 장기 저장, Amazon Q Agent 배치 자동 분석으로 SNS 발송 및 일간·월간 리포트 생성 구성.</li>
+                  <li><strong>서비스/목적별 WAF 구성</strong> 이후 정상·이상 트래픽 분류를 통해 NoUserAgent·SQLi·SizeRestrictions 룰을 Block으로 전환, 서비스 유형별 IP 허용목록·우선순위 규칙 설계.</li>
+                  <li>탐지 신호 분석으로 예외 처리 대상 분리, 90일 보존 한계 보완을 위한 월별 S3 아카이빙 체계 구축.</li>
+                  <li>GitHub 평문 Secret을 AWS Parameter Store로 전환, 네이밍 룰 설계와 ExternalSecret K8s 연동 적용, Infisical 도입으로 로컬 환경변수 저장 차단.</li>
+                  <li>Trivy 컨테이너 이미지 스캔과 SonarQube 정적 분석을 CI 파이프라인에 통합.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">보안 대응 속도 70%+ 개선</span> — 대응 리드타임 단축</li>
+                  <li><span class="kpi-highlight">크롤링·SQL 등 비정상 API 요청 20%+ 감소</span></li>
+                  <li>레거시 S3 퍼블릭 액세스 노출 탐지 및 조치, 내부 도메인 교체로 공격 표면 축소</li>
+                  <li>코드·CI 환경 전반 민감정보 암호화 저장 체계 전환 완료</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-security">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_security/guardduty_report.png" alt="GuardDuty 리포트" loading="lazy">
+                      <p class="slide-caption">GuardDuty 리포트</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_security/guardduty_flow.png" alt="GuardDuty 플로우 예시" loading="lazy">
+                      <p class="slide-caption">GuardDuty 플로우 예시</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-security',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-security', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-security',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-security',1)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-3 -->
+          <div class="project-card open" id="proj-5-3">
+            <button class="project-header" onclick="toggleProject('proj-5-3')" aria-expanded="true" aria-controls="proj-5-3-body">
+              <h4 class="project-title">SLI/SLO 체계 도입 및 서비스 품질 향상</h4>
+              <span class="project-period">2025</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-performance">SLO 목표 3개월 달성</span>
+              <span class="achievement-tag tag-performance">서비스 품질 향상</span>
+              <span class="achievement-tag tag-performance">레이턴시/Slow Query 감소</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>가용성·응답시간 목표가 정량화되지 않아 장애 우선순위 판단과 배포 리스크 관리 기준이 부재했습니다. 경험과 직관에 의존하던 대응 방식에서 벗어나, 데이터 기반으로 서비스 품질을 측정하고 운영 리스크를 통제할 수 있는 체계가 필요했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>비즈니스 메트릭 정의의 어려움:</strong> 인프라 메트릭(CPU·메모리)은 실제 서비스 품질과 직결되지 않아 비즈니스 레이어의 SLI 후보 선별 필요. 핵심 플로우별 정상/비정상 상태 기준에 대한 개발팀 합의 필요, 앱 코드 계측이 필요해 협업 의존도 높음.</li>
+                  <li>SLO 목표치 — 너무 높으면 Error Budget 조기 소진, 너무 낮으면 형식화: 현황 파악 없이 목표를 먼저 설정하면 현실과 괴리 발생, 달성하기 쉬운 목표는 개선 동기 상실. 단계적 상향 방식이 적합하지만 각 구간에서의 병목 분리 기준 부재.</li>
+                  <li>Error Budget 소진 시 배포 제한 정책 도입의 팀 내 저항: Error Budget 소진 시 배포를 제한하는 정책은 개발 일정과 충돌 가능성 존재. 단순 알림 이상의 조율 체계와 팀 내 공감대 형성 필요.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>SLO 단계적 목표 상향:</strong> 최초 도입 시 메트릭 수집을 먼저 하고 현황 파악 후 목표 설정. 98% → 99% → 99.5% → 99.9% 단계적 상향으로 각 구간에서 병목 발굴·개선.</li>
+                  <li>P90 기준 응답시간 SLI (vs P99/P95): P99·P95는 극단 케이스 노이즈가 커 실질적 사용자 경험 반영이 어려움. P90이 서비스 다수 사용자의 응답 경험을 대표하는 지표로 판단.</li>
+                  <li>비즈니스 메트릭 계측: 인프라 메트릭만으로는 서비스 품질의 직접 지표가 되지 않아, OpenTelemetry 기반으로 핵심 비즈니스 플로우의 성공률·응답시간을 Counter/Gauge로 별도 수집.</li>
+                  <li>Slow Query 임계값 1s 기준 (배치 제외): 배치 잡의 긴 쿼리를 포함하면 서비스 레이턴시 알림에 노이즈 과다. 배치 제외 1s 기준으로 분리해 실제 서비스 응답 병목만 탐지.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li>개발팀과 협업으로 핵심 비즈니스 플로우의 Counter/Gauge 메트릭 정의, OpenTelemetry + Tempo 트레이스 기반 계측 구성.</li>
+                  <li><strong>가용성·P90 응답시간</strong> SLI 정의, 단계적 SLO 목표 수립 및 Grafana 대시보드 구축.</li>
+                  <li>Error Budget 소진율에 따라 Slack 채널 → 긴급도 기반 개인 멘션으로 이어지는 다단계 알림 체계 구성, 배포 제한 정책 자동화.</li>
+                  <li>MongoDB 쿼리 Span 1s 기준 알림 구축, 정기 리뷰 미팅을 통해 담당자별 Index 추가·병목 해소 협업 주도.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">SLO 99.9% 달성</span> — 도입 후 3개월 연속 달성 (98% → 99% → 99.5% → 99.9% 단계적 목표 상향)</li>
+                  <li><span class="kpi-highlight">P90 응답시간 &lt;1s 달성</span> — 정기 리뷰 기반 Slow Query·Query Targeting 개선으로 DB 성능 30% 향상</li>
+                  <li>SLI 기반 이상 탐지 체계 확립으로 <span class="kpi-highlight">서비스 장애 발생 빈도 감소</span></li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-slo">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_slo/slo_sample01.png" alt="SLO 대시보드 예시 1" loading="lazy">
+                      <p class="slide-caption">SLO 대시보드 예시 1</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_slo/slo_sample02.png" alt="SLO 대시보드 예시 2" loading="lazy">
+                      <p class="slide-caption">SLO 대시보드 예시 2</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-slo',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-slo', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-slo',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-slo',1)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-11 Docker 빌드 속도 개선 -->
+          <div class="project-card open" id="proj-5-11">
+            <button class="project-header" onclick="toggleProject('proj-5-11')" aria-expanded="true" aria-controls="proj-5-11-body">
+              <h4 class="project-title">Docker 빌드 속도 개선 및 CI 표준화</h4>
+              <span class="project-period">2025</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-performance">빌드 3~4분 → 30초~1분</span>
+              <span class="achievement-tag tag-performance">개발 생산성 향상</span>
+              <span class="achievement-tag tag-infra">CI 표준화</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>Self-hosted Runner 도입 이후 Docker 빌드에 3~4분이 소요되어 반복 배포·핫픽스 시 개발 생산성에 부담이 누적되고 있었습니다. Runner가 Stateless로 동작해 레이어 캐시가 보존되지 않았고, 레포별 Dockerfile 구조도 제각각이라 캐시 전략과 빌드 표준화를 함께 정비할 필요가 있었습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>Self-hosted Runner의 캐시 공유:</strong> Runner Pod는 실행 단위로 생성·소멸되어 로컬 Docker 레이어 캐시 재사용 불가. 기존 registry 기반 inline 캐시 방식은 코드 수정 없는 재빌드에서도 레이어 재사용이 제대로 되지 않아 캐시 효과가 제한적.</li>
+                  <li>공통 템플릿 부재: 레포마다 Base Image·Layer 순서·패키지 설치 단계가 달라 캐시 최적화를 일괄 적용 불가.</li>
+                  <li>동시성 이슈: 여러 Runner가 동일 캐시 저장소를 사용할 때 동시성 이슈가 발생하여 정상적인 빌드가 불가능함.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>ECR Cache 사용:</strong> ECR에 저장된 캐시 레이어를 가져와 재사용하고, 빌드 후 캐시를 ECR에 저장하는 구조로 변경.</li>
+                  <li>ECR 생명주기 적용: ECR 캐시 레이어를 기한 없이 보관하면 비용이 계속 늘어 생명주기 정책 적용.</li>
+                  <li>자체 노드 모듈 저장소 사용: 노드 모듈 캐시를 tar 파일로 저장하여 Self-hosted Runner에서 공유해 key 기반으로 사용하고, 새로운 빌드 시 tar 파일로 노드 모듈을 저장하여 재사용.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>Golden Image에 BuildKit·공통 빌드 패키지 구성</strong>을 통해 Runner 구동 시 이미지 Pull 비용 제거, Registry Rate Limit 회피.</li>
+                  <li>Dockerfile 공통 템플릿(Layer 순서·의존성 설치 분리·Multi-stage 정리) 정립 및 서비스 레포 순차 이관, 캐시 히트율 최적화.</li>
+                  <li>EFS 기반 노드 모듈 패키지 공유로 노드 버전별 모듈 분리 구성, Dockerfile 공통 템플릿 적용으로 캐시 히트율 최적화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">Docker 빌드 시간 3~4분 → 30초~1분</span></li>
+                  <li>반복 배포·핫픽스 대응 시간 단축으로 <span class="kpi-highlight">개발 생산성 및 배포 빈도 향상</span></li>
+                  <li>Docker Hub 장애와 무관하게 자체 빌드 체계로 <span class="kpi-highlight">빌드 안정성 확보</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-4 -->
+          <div class="project-card open" id="proj-5-4">
+            <button class="project-header" onclick="toggleProject('proj-5-4')" aria-expanded="true" aria-controls="proj-5-4-body">
+              <h4 class="project-title">IaC 도입 및 인프라 형상관리 체계 구축</h4>
+              <span class="project-period">2024 · 2026</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">리소스 형상관리</span>
+              <span class="achievement-tag tag-infra">모듈화</span>
+              <span class="achievement-tag tag-infra">배포 프로세스 구성</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>콘솔 수작업 중심 운영으로 변경 이력과 배포 관리가 이루어지지 않았고, 환경 간 인프라 형상 불일치가 반복 발생했습니다. 변경 사이드이펙트를 예측하기 어려운 구조였고, 협업 시 누가 무엇을 변경했는지 추적할 수 없었습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li>레거시 리소스 Import 범위·순서 결정: 수작업으로 생성된 기존 리소스를 어느 단위까지, 어떤 순서로 코드화할지 기준 부재. 사용 중/미사용 리소스 판별 어려움, EKS처럼 배포 목적 리소스와 서비스가 직접 참조하는 리소스 간 모듈 경계를 사전 정의 필요.</li>
+                  <li><strong>ArgoCD와의 리소스 소유권 충돌:</strong> ArgoCD가 자동 생성·관리하는 리소스와 Terraform 관리 리소스의 경계가 모호해 충돌 가능성 상존. 실제로 Terraform 정리 과정에서 ArgoCD가 참조 중인 리소스가 의도치 않게 제거되는 문제 발생.</li>
+                  <li>State 백엔드 전환 — 이관 신뢰성과 Lock 정합성: TFC → GitHub + S3 전환 시 기존 State 무중단 이관, S3 Lock 신뢰성 확인, OIDC 인증 전환까지 동시 검토 필요.</li>
+                  <li><strong>공식 provider가 없는 정책의 코드화:</strong> DB를 MSA로 분리하며 DB 접근제어(QueryPie) 정책 변경이 잦아졌지만, 공식 Terraform provider가 없고 import도 불가해 콘솔 수작업 관리에 머묾.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li>TFC 도입 (vs GitHub Actions + S3/DynamoDB): 초기 도입 시 TFC Free Tier가 현 규모에 충분하고, GitHub Actions + S3/DynamoDB 구성에서 State 데드락 이슈가 있었음. TFC의 UI 기반 Plan/Apply 제어로 가시성 확보.</li>
+                  <li><strong>TFC → GitHub + S3 전환 (가격 정책 변경 대응):</strong> TFC 가격 정책 변경 후 비용 효율 재검토. S3 네이티브 Lock 지원으로 DynamoDB 없이 State Lock 구성이 가능해져 전환 시점으로 판단. 기존 State 이관 + AWS AccessKey → OIDC 인증 전환으로 보안도 동시 강화.</li>
+                  <li>Import 단계화 전략: 일괄 Import는 의존 관계·사이드이펙트 리스크가 높아 서비스 영향 없는 리소스부터 단계적으로 코드화. ArgoCD 충돌 이후 두 도구 간 소유권 경계를 문서화해 재발 방지.</li>
+                  <li>환경별 Workspace 분리: dev·stage·prod·mgmt 환경별 Workspace를 분리해 Plan/Apply 영향 범위를 격리, 공유 모듈 재사용 기반으로 샌드박스 자동화까지 확장.</li>
+                  <li><strong>REST API provider로 정책 IaC화:</strong> 정책 변경을 PR 리뷰·plan 검증으로 통제하려고 QueryPie API를 범용 REST API provider로 감싸 코드화. import 불가 문제는 seed-state 스크립트로 기존 정책을 서비스 중단 없이 state에 편입해 해결.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li>기존 AWS 리소스를 단계적으로 Terraform 코드화하며 EKS·IRSA·공통 리소스를 모듈로 분리, ArgoCD와 Terraform의 소유권 경계 재정의·문서화.</li>
+                  <li>TFC에서 <strong>GitHub + S3 State 백엔드</strong>로 이관하며 S3 네이티브 Lock 구성 및 <strong>AWS OIDC</strong> 인증 전환.</li>
+                  <li>Confluent Kafka 리소스까지 Terraform 관리 범위 확장.</li>
+                  <li>DB 접근제어(QueryPie)의 접근·마스킹·민감도 정책까지 Terraform 관리 범위 확장, 콘솔 직접 변경을 잡는 일일 드리프트 감사·승인 후 복구 워크플로우 구성.</li>
+                  <li>dev·stage·prod·mgmt 환경별 Workspace 분리 운영.</li>
+                  <li>모듈 재사용 기반으로 샌드박스 환경의 구성·해제 자동화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li>GitHub + Terraform 형상관리로 <span class="kpi-highlight">변경 히스토리 추적 및 배포 사이드이펙트 최소화</span></li>
+                  <li>4개 환경 × Workspace 분리 운영으로 <span class="kpi-highlight">환경 간 형상 일관성 확보</span></li>
+                  <li>기존 모듈 재사용으로 <span class="kpi-highlight">샌드박스 환경 10분 내외 구성</span> — 사용 종료 후 리소스 제거로 확장성·비용 절감 동시 확보</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-terraform">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_terraform/terraform_arch.png" alt="Terraform 구성 예시" loading="lazy">
+                      <p class="slide-caption">Terraform 구성 예시</p>
+                    </div>
+                  </div>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-terraform',0)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-5 -->
+          <div class="project-card open" id="proj-5-5">
+            <button class="project-header" onclick="toggleProject('proj-5-5')" aria-expanded="true" aria-controls="proj-5-5-body">
+              <h4 class="project-title">통합 Observability 체계 구축</h4>
+              <span class="project-period">2023–2024</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-performance">Grafana 올인원 구성</span>
+              <span class="achievement-tag tag-cost">Observability 비용 절감</span>
+              <span class="achievement-tag tag-opensource">오픈소스 활용</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>모니터링·로깅·트레이싱 도구가 분산되어 장애 원인 추적이 지연되었습니다. 각기 다른 SaaS를 사용하면서 연관 분석이 어렵고 비용도 지속 증가해, 단일 관제 체계와 비용 구조 개선이 동시에 필요했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>멀티 클러스터 메트릭 통합 — 장기 보존·전역 쿼리·카디널리티 제어의 동시 요구:</strong> Prometheus 단독 구성으로는 복수 EKS 클러스터의 장기 보존과 전역 쿼리 불가. 단일 Grafana에서 조회 가능하게 통합하면서도, 레이블 폭증으로 인한 비용·성능 저하를 함께 제어 필요.</li>
+                  <li>트레이스 보존 vs 비용의 트레이드오프: 전체 트레이스 보존 시 Tempo S3 비용 급증, 과도한 샘플링 축소는 에러·지연 재현에 필요한 트레이스를 놓칠 위험 존재. 디버깅 가치를 유지하면서 비용을 통제할 샘플링 전략 필요.</li>
+                  <li>Loki 레이블 카디널리티 설계: Loki의 인덱스·청크 구조상 레이블 카디널리티가 비용과 쿼리 성능에 직결. 기존 로그 구조를 그대로 가져오면 고카디널리티 필드가 성능·비용 이슈를 유발할 위험 존재.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>SaaS → Grafana Stack OSS 전환 (vs SaaS):</strong> SaaS는 데이터·호스트 수에 비례해 비용이 선형 증가하는 반면 실제 활용 기능은 일부에 그치는 구조. OSS 스택은 필요한 지표·로그만 선별 수집하고 보존 정책을 직접 설계할 수 있으며, 단일 Grafana에서 메트릭·로그·트레이스 연관 탐색이 가능해 전환 결정.</li>
+                  <li>Thanos 채택 (vs Prometheus 연합): 멀티 클러스터 장기 보존·전역 쿼리·Downsampling·hot/cold 계층 보존 정책을 Sidecar·Querier·Store·Compactor 구성으로 해결. Prometheus 연합은 장기 보존 한계 존재.</li>
+                  <li>Alloy 채택 (vs Promtail·Fluent Bit): Promtail은 유지보수 중단 예정이고, Alloy는 Fluent Bit 대비 Loki와의 통합성·설정 일관성이 우수. 로그 수집 에이전트를 Alloy로 단일화하여 운영 부담 감소, 기존 Fluent Bit 구성 참조해 전환.</li>
+                  <li>Tail-based 트레이스 샘플링: 에러·지연 임계 초과 트레이스는 전량 보존, 정상 트래픽은 비율 샘플링으로 비용·가시성 동시 확보. Head-based 샘플링은 에러 트레이스 누락 리스크로 배제.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>Alloy + OTel 에이전트</strong>로 로그·트레이스·메트릭 통합 수집, Prometheus + Thanos 기반 멀티 클러스터 통합과 S3 장기 보존·Downsampling 설계.</li>
+                  <li>Loki 레이블 스키마 재설계 및 고카디널리티 필드의 구조화 로그 전환, S3 라이프사이클(Standard → IA → Glacier) 보존 정책 수립.</li>
+                  <li>K8s·Kafka·DB·앱 통합 대시보드 20개 이상 구축, Grafana Correlation으로 메트릭·로그·트레이스 연관 탐색·알림 체계 구성.</li>
+                  <li>SaaS 종료 전 개발 환경에서 OSS 스택을 선행 구축한 뒤 운영 환경 무중단 이관 완료, 개발자용 공용 대시보드(트레이스 상세·로그 디버그·SLO 지표) 제공.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">Observability 비용 70% 절감</span> — Datadog 등 SaaS에서 Prometheus·Thanos·Grafana Stack OSS로 전환</li>
+                  <li><span class="kpi-highlight">Grafana 기반의 올인원 대시보드 구성</span> — K8s·Kafka·DB·애플리케이션 메트릭-로그-트레이스 단일 관제 체계 달성</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-observability">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/proejct_observability/observability_pipeline.png" alt="통합 Observability 파이프라인 예시" loading="lazy">
+                      <p class="slide-caption">통합 Observability 파이프라인 예시</p>
+                    </div>
+                  </div>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-observability',0)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-6 -->
+          <div class="project-card open" id="proj-5-6">
+            <button class="project-header" onclick="toggleProject('proj-5-6')" aria-expanded="true" aria-controls="proj-5-6-body">
+              <h4 class="project-title">EKS 무중단 업데이트 전략 수립</h4>
+              <div class="project-meta">
+                <span class="project-period">2023–현재</span>
+                <a href="https://boostbrothers.github.io/2025-04-07-devops-eks-new-upgrade" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">기술블로그 ↗</a>
+                <a href="https://boostbrothers.github.io/2023-07-16-infra-eks-update" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">기술블로그 ↗</a>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-performance">실트래픽 단계 검증</span>
+              <span class="achievement-tag tag-performance">무중단 업데이트</span>
+              <span class="achievement-tag tag-performance">롤백 체계 구성</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>In-place 업데이트 중 Istio 호환성 이슈로 서비스를 사용할 수 없는 상황이 발생해 복구 지연과 중단 위험이 상존했습니다. 롤백이 즉시 가능한 Multi-Target 방식으로 전환할 필요가 있었습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>DNS TTL — 즉시 트래픽 전환 불가:</strong> 초기 Route53 레코드 변경 방식은 클라이언트 DNS 캐시 잔존으로 즉시 전환 불가. CloudFront 경로는 캐시 무효화로 대응 가능하지만, ELB 직결 경로는 TTL 영향이 남아 트래픽 전환 시점 정밀 제어 어려움.</li>
+                  <li>Blue-Green 이중 운영 비용: 신·구 클러스터를 동시 운영하는 기간에 노드 비용이 두 배로 증가, 검증 기간을 길게 가져갈수록 비용 부담 선형 증가.</li>
+                  <li>Stateful 워크로드의 안전한 전환 순서: Kafka Consumer 리밸런싱과 인서비스 배치 잡 중복 실행이 데이터 정합성 문제를 유발할 가능성 존재. 전환 순서와 상태 보장 기준 필요.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>In-place → Blue-Green(Multi-Target) 전환:</strong> In-place는 롤백 불가·호환성 검증 후 재시도 불가. 신·구 클러스터 병행 유지로 이상 감지 즉시 가중치 0%로 롤백 가능한 구조 채택.</li>
+                  <li>Route53 → ALB 타깃그룹 가중치 전환: DNS TTL 캐시 영향 제거를 위해 ALB 타깃그룹 가중치 기반 10% → 50% → 100% 점진 전환으로 고도화. 즉시 트래픽 스위칭 가능.</li>
+                  <li>테스트 구간 Spot·프로덕션 전환 후 재프로비저닝: 이중 운영 비용 최소화를 위해 검증 구간은 Spot 인스턴스로 구성, 실제 트래픽 전환 시점에만 프로덕션 노드풀로 재프로비저닝.</li>
+                  <li>K8s API 호환성·add-on·3rd-party 사전 검증 후 순차 적용: 업데이트마다 API 제거·변경 및 Chart 호환성 사전 검증을 거쳐 순차 적용, 비호환 발견 시 전환 중단·롤백 기준 명확화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>Multi-Target 클러스터</strong> 병행 운영과 함께 ALB 타깃그룹 가중치를 10% → 50% → 100%로 점진 전환, 이상 감지 시 0%로 즉시 롤백 가능하도록 구성.</li>
+                  <li>순차 전환 스크립트 구성으로 Kafka Consumer 리밸런싱·배치 중복 실행 방지.</li>
+                  <li>누락 API 검증용 프록시 서버 운영으로 구 클러스터 잔여 트래픽 추적 및 신규 클러스터로 라우팅.</li>
+                  <li>안정화 이후 3일 유예를 두고 구 클러스터 제거, Terraform IRSA 모듈로 멀티 클러스터 권한 일관성 확보.</li>
+                  <li>매니지먼트 계정 ArgoCD 기반으로 멀티 클러스터 배포 일관성 유지.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li>신·구 클러스터를 병행하는 <span class="kpi-highlight">Blue-Green 방식으로 새 버전을 실트래픽에서 단계 검증</span>한 뒤 전환, 이상 시 가중치 0%로 즉시 롤백</li>
+                  <li><strong>EKS 1.25 → 1.35</strong>까지 3년간 동일 방식 유지, <strong>매년 1회 3개 버전</strong>을 한 번에 업데이트하며 무중단 운영</li>
+                  <li>기존에는 업데이트 기간 동안 배포 프리징이 필요했으나, Blue-Green 전환 이후에는 <span class="kpi-highlight">업데이트 중에도 애자일 배포·핫픽스 대응이 가능</span>한 체계 확보</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          </div><!-- /company-projects -->
+        </div>
+        <!-- /비브로스 -->
+
+        <!-- ── Cloit ── -->
+        <div class="company-block" id="company-cloit">
+          <div class="company-header">
+            <img src="assets/cloit-icon.png" alt="Cloit 로고" class="company-icon">
+            <h3 class="company-name">Cloit <span class="company-desc">멀티 클라우드 매니지드 서비스(MSP) 및 AI 솔루션 전문 기업</span></h3>
+          </div>
+          <p class="company-meta">Cloud Engineer &nbsp;|&nbsp; 2022.07 ~ 2022.12 <span class="company-duration">6개월</span></p>
+          <p class="company-env">금융권 망분리 환경에서 Naver Private Cloud(Neurocloud) NKS 마이그레이션 수행. OSS 기반 K8s 표준 아키텍처 설계와 사내 쿠버네티스 운영 가이드·기술 교육 주도.</p>
+
+          <button class="company-show-toggle" onclick="toggleCompany('company-cloit')">
+            <span class="toggle-text">프로젝트 접기</span> ▾
+          </button>
+          <div class="company-projects">
+          <!-- 5-7 -->
+          <div class="project-card open" id="proj-5-7">
+            <button class="project-header" onclick="toggleProject('proj-5-7')" aria-expanded="true" aria-controls="proj-5-7-body">
+              <h4 class="project-title">IBK기업은행 Naver Cloud Hybrid Infra 구축</h4>
+              <div class="project-meta">
+                <span class="project-period">2022.08–2022.12</span>
+                <a href="https://www.epnc.co.kr/news/articleView.html?idxno=231779" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">기사 ↗</a>
+                <a href="https://youtu.be/FnSO6Mc-kxU?si=iOlA0UGq6ZOt2jY7" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">영상 ↗</a>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">레거시 → K8s 클라우드 전환</span>
+              <span class="achievement-tag tag-infra">내부망 콘솔 구성</span>
+              <span class="achievement-tag tag-infra">MSA 기반 마련</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>레거시 DR 환경의 확장성과 운영 자동화 한계로 공공/프라이빗 클라우드 기반 전환이 요구되었습니다. 금융권 보안 규정에 따른 망분리 환경과 CSP 기능 제약으로 표준 K8s 구성 패턴을 변형·우회하여 적용해야 했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>망분리 환경에서의 콘솔 접근 제약:</strong> 내부 업무망에서 Naver Cloud Console(외부망 도메인) 접근이 필요했으나 직접 인터넷 통신 차단. 특정 관리 유저에게만 선택적 접근 허용이라는 추가 보안 요구사항 존재.</li>
+                  <li>망 간 이미지 공유 불가: 업무망마다 통신 가능/불가 구간이 혼재하여 컨테이너 이미지에 모든 망에서 일관되게 접근 불가.</li>
+                  <li>CSP 미지원 기능으로 인한 아키텍처 공백: NCP가 프라이빗 이미지 저장소·프라이빗 도메인 등 주요 기능을 지원하지 않아 표준 K8s 구성 패턴 적용 어려움.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li><strong>Squid Proxy 선택:</strong> VPN은 인터넷 트래픽 전체를 포괄해 금융권 보안 정책과 충돌. 화이트리스트 기반 Squid Proxy로 도메인 수준 선택적 접근 제어. Link-Local IP 제약은 Socat Proxy로 우회.</li>
+                  <li>Nexus 이미지 미러링: 망 간 직접 통신 불가 구간에서 단일 Registry 접근이 불가. 각 망에 Nexus를 두고 미러링으로 이미지 전파.</li>
+                  <li><strong>OSS 대체 전략 (Velero·Nexus 등):</strong> NCP가 Private Registry를 지원하지 않아 OSS 기반으로 대체, 표준 K8s 운영 패턴 유지 및 Velero 기반 백업 전략 수립.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>Naver Private Cloud(Neurocloud) 기반 NKS 인프라 설계·마이그레이션</strong>, SKT TKS(Taco Kubernetes Service) 도입 검토·운영.</li>
+                  <li>중계 서버 기반 망분리 환경 구축, Link-Local IP 제약 문제를 <strong>Squid/Socat Proxy 우회 경로</strong>로 해결.</li>
+                  <li>NCP 백업 기능 부재를 보완하기 위해 Velero OSS 기반 백업 전략 수립 및 운영 가이드 작성, 각 망에 Nexus 이미지 미러링 구성.</li>
+                  <li>도커라이징 표준 템플릿 구성으로 컨테이너화 기준 정립 및 팀 내 적용.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">공공·금융권 최초 NCP(Naver Cloud Platform) Hybrid Cloud 구성</span></li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-cloit">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_cloit/cloit_main.jpg" alt="IBK기업은행 NCP Hybrid Cloud 구성 전경" loading="lazy">
+                      <p class="slide-caption">IBK기업은행 NCP Hybrid Cloud 구성 전경</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_cloit/cloit_proxy.png" alt="Socat Proxy를 통한 프라이빗 콘솔 접근 설계" loading="lazy">
+                      <p class="slide-caption">Socat Proxy를 통한 프라이빗 콘솔 접근 설계</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_cloit/cloit_tks_arch.png" alt="SKT TKS 기반 인프라 구성" loading="lazy">
+                      <p class="slide-caption">SKT TKS 기반 인프라 구성</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-cloit',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-cloit', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-cloit',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-cloit',1)"></span>
+                    <span class="dot" onclick="slideTo('slider-cloit',2)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-8 -->
+          <div class="project-card open" id="proj-5-8">
+            <button class="project-header" onclick="toggleProject('proj-5-8')" aria-expanded="true" aria-controls="proj-5-8-body">
+              <h4 class="project-title">쿠버네티스 표준 운영 가이드 구성 및 기술 역량 내재화 교육</h4>
+              <span class="project-period">2022.07</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-opensource">K8s 운영 가이드 수립</span>
+              <span class="achievement-tag tag-opensource">CNCF PoC 검증</span>
+              <span class="achievement-tag tag-opensource">기술 역량 온보딩</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>SA·AA 대상 K8s 교육 자료</strong> 구성 및 CNCF 오픈소스(ArgoCD·Istio·Prometheus 등) PoC 검증.</li>
+                  <li>외부 프로젝트 PoC 기술 지원으로 실서비스 적용 가능성 검증.</li>
+                  <li>PoC 결과 기반 사내 K8s 운영 가이드라인 표준화·문서화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">신입 사원 교육 커리큘럼 멘토링 및 온보딩 진행</span></li>
+                  <li><span class="kpi-highlight">프로젝트 오픈소스 가이드 작성·문서화</span></li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-study">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_study/study_01.png" alt="교육 자료 예시 1" loading="lazy">
+                      <p class="slide-caption">교육 자료 예시 1</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_study/study_02.png" alt="교육 자료 예시 2" loading="lazy">
+                      <p class="slide-caption">교육 자료 예시 2</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_study/study_03.png" alt="교육 자료 예시 3" loading="lazy">
+                      <p class="slide-caption">교육 자료 예시 3</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-study',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-study', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-study',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-study',1)"></span>
+                    <span class="dot" onclick="slideTo('slider-study',2)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div><!-- /company-projects -->
+        </div>
+        <!-- /Cloit -->
+
+        <!-- ── OSC Korea ── -->
+        <div class="company-block" id="company-osc">
+          <div class="company-header">
+            <img src="assets/osckorea-icon.png" alt="OSC Korea 로고" class="company-icon">
+            <h3 class="company-name">OSC Korea <span class="company-desc">오픈소스·클라우드·AI 네이티브 기술 전문 기업</span></h3>
+          </div>
+          <p class="company-meta">DevOps Engineer &nbsp;|&nbsp; 2021.03 ~ 2022.06 <span class="company-duration">1년 4개월</span></p>
+          <p class="company-env">고객사 MSA 전환 프로젝트의 Outer 인프라 설계·구축 수행. K8s 기반 운영 체계와 장애 격리·관측 설계로 서비스 안정성 확보.</p>
+
+          <button class="company-show-toggle" onclick="toggleCompany('company-osc')">
+            <span class="toggle-text">프로젝트 접기</span> ▾
+          </button>
+          <div class="company-projects">
+          <!-- 5-9 -->
+          <div class="project-card open" id="proj-5-9">
+            <button class="project-header" onclick="toggleProject('proj-5-9')" aria-expanded="true" aria-controls="proj-5-9-body">
+              <h4 class="project-title">NS홈쇼핑 커머스 인프라 설계 및 구축</h4>
+              <div class="project-meta">
+                <span class="project-period">2022.02–2022.06</span>
+                <a href="https://www.m-i.kr/news/articleView.html?idxno=1113604" class="project-ref-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">기사 ↗</a>
+              </div>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">MSA 전환</span>
+              <span class="achievement-tag tag-infra">SAGA 패턴</span>
+              <span class="achievement-tag tag-infra">결제·장바구니 장애 격리</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>레거시 모놀리식 구조를 컨테이너 기반 MSA로 전환하여 데이터 기반 고객 서비스를 제공하는 것이 목표였습니다. 가상화 환경에 K8s 인프라를 신규 구성하고 결제·장바구니 등 핵심 도메인을 독립 배포 체계로 분리해야 했습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li><strong>서비스 간 장애 격리 부재:</strong> 결제 서비스 장애가 장바구니 등 상위 플로우까지 연쇄 전파 가능한 구조적 위험 존재. 서비스 간 의존 경로에 단일 장애점이 있어 한 서비스 장애가 전체 사용자 플로우 중단으로 이어질 가능성 상존.</li>
+                  <li>내·외부 Gateway: 내부 서비스 간 통신은 성능과 신뢰 중시, 외부 노출 서비스는 보안 강화 필요. 단일 Gateway 정책으로는 두 요구사항 동시 충족 어려움.</li>
+                  <li>분산 트랜잭션: 장기 트랜잭션 기반 구조가 MSA 환경에서 잠금 점유 시간 증가로 이어져 동시 처리량·수평 확장성 저하.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li>Istio 서킷브레이커 도입: 서비스 메시 수준에서 장애 격리를 처리해 앱 코드 수정 없이 도입 가능. 실패 요청량 기반 임계치로 결제 실패 시에도 장애를 격리해 상위 플로우는 정상 응답 유지.</li>
+                  <li>Gateway 이원화: 내부 통신은 성능 중심 신뢰 기반, 외부 진입점은 RateLimit·JWT·mTLS 기반 보안 강화로 역할 분리.</li>
+                  <li>SAGA 패턴 채택: 분산 환경에서 잠금 점유로 확장성을 저해하는 기존 방식 대비, 보상 트랜잭션(compensating step)으로 트랜잭션을 분해해 점유 시간을 최소화.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>VMware + Rancher</strong> 기반 오케스트레이션과 HAProxy/Keepalived 이중화·SSL Termination 구성.</li>
+                  <li>Prometheus/EFK/Velero 단일 스택으로 관제·로깅·백업 통합.</li>
+                  <li>커스텀 로그 파서 구축으로 분산 환경 로그 포맷 표준화 및 트러블슈팅 효율 향상.</li>
+                  <li>Jenkins 기반 빌드 프로세스를 GitLab 태그 기반 파이프라인으로 전환.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">메인 로딩 속도 기존 대비 10배 향상</span></li>
+                  <li><span class="kpi-highlight">동시 접속 2만 유저 환경 안정성 확보</span></li>
+                  <li>결제·장바구니 등 핵심 도메인 독립 배포·장애 격리</li>
+                  <li><span class="kpi-highlight">Ansible 기반 인프라·오픈소스 프로비저닝 자동화</span>로 초기 세팅 시간 단축 및 휴먼 에러 방지</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-ns">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_ns/nsmall_open.jpg" alt="NS홈쇼핑 커머스 플랫폼 오픈" loading="lazy">
+                      <p class="slide-caption">NS홈쇼핑 커머스 플랫폼 오픈</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_ns/nsmall_opensource.png" alt="오픈소스 기반 인프라 구성 예시" loading="lazy">
+                      <p class="slide-caption">오픈소스 기반 인프라 구성 예시</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-ns',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-ns', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-ns',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-ns',1)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-10 -->
+          <div class="project-card open" id="proj-5-10">
+            <button class="project-header" onclick="toggleProject('proj-5-10')" aria-expanded="false" aria-controls="proj-5-10-body">
+              <h4 class="project-title">AIMS(Solum) Outer 인프라 설계 및 구축</h4>
+              <span class="project-period">2021.06–2021.12</span>
+              <span class="project-toggle" aria-hidden="true">&#8963;</span>
+            </button>
+            <div class="project-summary">
+              <span class="achievement-tag tag-infra">Rancher 도입</span>
+              <span class="achievement-tag tag-infra">K8s·DB 통합 모니터링</span>
+              <span class="achievement-tag tag-performance">업데이트 속도 최대 45% 향상</span>
+            </div>
+            <div class="project-body">
+              <div class="project-section">
+                <p class="project-section-title">도입 배경</p>
+                <p>ESL 레거시 시스템의 서비스 확장 요구와 MSA 전환을 위해, K8s 기반 오케스트레이션 배포·운영 체계가 필요했습니다. 기존 컨테이너 환경으로는 업데이트 처리 속도·트래픽 확장에 한계가 명확해 전면 재설계가 요구되었습니다.</p>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">기술적 챌린지</p>
+                <ul>
+                  <li>대용량 업데이트 처리: 레거시 직렬 처리 구조에서 대용량 업데이트 처리 시간 과도. K8s 전환만으로는 처리 속도 개선 어려움, Pod/Thread 비율과 메시지 분산 처리의 최적 구성 기준 부재.</li>
+                  <li><strong>DB IO 병목:</strong> 대용량 테이블의 IO Wait 급증으로 DB 부하 상승, 누적된 dead tuple과 스토리지 한계 간 원인 구분이 선행 과제.</li>
+                  <li>MQ HA: 노드 장애 시 일부 Queue 메시지 누락 확인, 클러스터 HA만으로는 메시지 유실 완전 방지 어려움.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">의사결정</p>
+                <ul>
+                  <li>Rancher 도입: Kubernetes를 손쉽게 배포·운영할 수 있는 오케스트레이션 도구가 필요하여 Rancher 채택, 클러스터 생성·업그레이드·운영 일관성 확보.</li>
+                  <li>Pod·Thread·MQ 경로 튜닝: 직렬 처리 구조의 병목 해소를 위해 Pod 수·Thread Factor·MQ 소비 경로를 실험적으로 조정하여 분산 처리 최적 구성 확보.</li>
+                  <li><strong>Vacuum 설정 튜닝 + SSD 전환 병행 검증:</strong> IO Wait 원인을 dead tuple 누적과 스토리지 한계로 나눠 Vacuum 설정 튜닝과 SSD 전환을 함께 적용·검증.</li>
+                  <li>재전송 + 중복 방지 처리 병행: MQ 이중화만으로는 유실된 메시지를 완전히 복구할 수 없어, 애플리케이션이 실패한 메시지를 다시 보내고 같은 메시지가 두 번 처리되지 않도록 검증하는 로직 추가.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">수행</p>
+                <ul>
+                  <li><strong>Rancher 기반 K8s 인프라</strong> 구축 및 코드 스캔·이미지 저장소·자동 배포를 포함한 GitOps 파이프라인 설계.</li>
+                  <li>API Gateway·인증, 메시지 큐, 이중화 DB 등 핵심 공통 컴포넌트의 HA 아키텍처 설계·검증.</li>
+                  <li>통합 모니터링·로그·트레이싱 스택 구성, 애플리케이션 Probe·Graceful Shutdown 검증 주도 및 운영·백업 전략 가이드 수립.</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">결과</p>
+                <ul>
+                  <li><span class="kpi-highlight">100k 기준 업데이트 속도 최대 45% 향상</span></li>
+                  <li><span class="kpi-highlight">처리량(TPS) 약 80% 향상</span> — Pod 비율 최적화 및 메시지 분산 처리 구조 개선 효과</li>
+                  <li>Vacuum 설정 튜닝·SSD 전환으로 IOPS·DB 처리 성능 향상 및 IO Wait 부하 감소</li>
+                  <li>통합 관측 체계 구축으로 장애 대응·운영 가시성 확보</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <p class="project-section-title">관련 자료</p>
+                <div class="project-slider" id="slider-solum">
+                  <div class="slider-track">
+                    <div class="slide active">
+                      <img src="assets/project_solum/solum_monitoring.png" alt="K8s·DB 통합 모니터링 대시보드" loading="lazy">
+                      <p class="slide-caption">K8s·DB 통합 모니터링 대시보드</p>
+                    </div>
+                    <div class="slide">
+                      <img src="assets/project_solum/solum_pg.png" alt="PostgreSQL HA 구조" loading="lazy">
+                      <p class="slide-caption">PostgreSQL HA 구조</p>
+                    </div>
+                  </div>
+                  <button class="slider-btn slider-prev" onclick="slideMove('slider-solum',-1)" aria-label="이전">&#8249;</button>
+                  <button class="slider-btn slider-next" onclick="slideMove('slider-solum', 1)" aria-label="다음">&#8250;</button>
+                  <div class="slider-dots">
+                    <span class="dot active" onclick="slideTo('slider-solum',0)"></span>
+                    <span class="dot" onclick="slideTo('slider-solum',1)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div><!-- /company-projects -->
+        </div>
+        <!-- /OSC Korea -->
+
+        <!-- ── 한림대학교 연구실 ── -->
+        <div class="company-block" id="company-hallim">
+          <div class="company-header">
+            <h3 class="company-name">한림대학교 의학유전학 연구실</h3>
+          </div>
+          <p class="company-meta">System Engineer &nbsp;|&nbsp; 2020.05 ~ 2020.12 <span class="company-duration">7개월</span></p>
+          <p class="company-env">연구용 GPU·리눅스 서버 운영·유지보수 및 서버실 인프라 관리.</p>
+          <button class="company-show-toggle" onclick="toggleCompany('company-hallim')">
+            <span class="toggle-text">프로젝트 접기</span> ▾
+          </button>
+          <div class="company-projects">
+            <div class="project-card open" id="proj-hallim-1">
+              <button class="project-header" onclick="toggleProject('proj-hallim-1')" aria-expanded="true" aria-controls="proj-hallim-1-body">
+                <h4 class="project-title">GPU 서버 관리 및 연구 데이터 정제</h4>
+                <span class="project-period">2020.05–2020.12</span>
+                <span class="project-toggle" aria-hidden="true">&#8963;</span>
+              </button>
+              <div class="project-body">
+                <div class="project-section">
+                  <p class="project-section-title">수행</p>
+                  <ul>
+                    <li>머신러닝 모델 학습용 <strong>GPU 서버 운영·유지보수</strong> 수행 및 연구원 요청에 따른 환경 세팅 지원.</li>
+                    <li>연구 목적에 맞는 데이터 가공·품질 관리로 학습 데이터 신뢰성 확보.</li>
+                    <li>서버실 안정성 관리와 장애 대응 수행으로 기본 인프라 운용 경험 축적.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         자격증 / 학력 / 수상
+         ============================================================ -->
+    <section id="certifications" class="section-animate">
+      <div class="container">
+        <h2 class="section-title">🏆 자격증 · 학력 · 수상</h2>
+        <hr class="section-divider">
+        <div class="bottom-grid">
+          <!-- Certifications -->
+          <div class="bottom-card">
+            <h3 class="bottom-card-title">자격증</h3>
+            <div class="cert-item">
+              <p class="cert-name">AWS Solutions Architect Associate</p>
+              <p class="cert-date">2022.07</p>
+            </div>
+            <div class="cert-item">
+              <p class="cert-name">AWS Cloud Practitioner</p>
+              <p class="cert-date">2022.07</p>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="bottom-card">
+            <h3 class="bottom-card-title">학력 · 병역</h3>
+            <div class="edu-item">
+              <p class="edu-school">한림대학교</p>
+              <p class="edu-major">융합소프트웨어학과 / ICT융합전공(복수)</p>
+              <p class="edu-period">2014.03 ~ 2021.02</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-school">육군 병장 만기 전역</p>
+              <p class="edu-period">2015.09 ~ 2017.06</p>
+            </div>
+          </div>
+
+          <!-- Awards -->
+          <div class="bottom-card">
+            <h3 class="bottom-card-title">수상</h3>
+            <div class="award-item">
+              <p class="award-name">해커톤 대회 금상</p>
+              <p class="award-org">한림대학교 SW 중심대학사업</p>
+            </div>
+            <div class="award-item">
+              <p class="award-name">오픈소스 SW 경진대회 금상</p>
+              <p class="award-org">한림대학교 SW 중심대학사업</p>
+            </div>
+            <div class="award-item">
+              <p class="award-name">창업 아이디어 은상</p>
+              <p class="award-org">한림대학교 창업교육센터</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Page Toggle FAB (이력서로 이동) -->
+  <a href="index.html" class="page-fab" aria-label="이력서 보기">
+    <svg class="page-fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="8" y1="13" x2="16" y2="13"/>
+      <line x1="8" y1="17" x2="16" y2="17"/>
+    </svg>
+    <span class="page-fab-label">이력서 보기</span>
+  </a>
+
+  <!-- 사이드 목차 -->
+  <nav id="toc" aria-label="페이지 목차">
+    <a href="#profile"        class="toc-link" data-toc="profile">소개</a>
+    <a href="#skills"         class="toc-link" data-toc="skills">기술 스택</a>
+    <a href="#competencies"   class="toc-link" data-toc="competencies">주요 역량</a>
+    <a href="#experience"     class="toc-link" data-toc="experience">경력</a>
+    <a href="#company-ddocdoc" class="toc-link toc-sub" data-toc="company-ddocdoc">비브로스 (똑닥)</a>
+    <a href="#company-cloit"   class="toc-link toc-sub" data-toc="company-cloit">Cloit</a>
+    <a href="#company-osc"     class="toc-link toc-sub" data-toc="company-osc">OSC Korea</a>
+    <a href="#certifications"  class="toc-link" data-toc="certifications">자격증·학력·수상</a>
+  </nav>
+
+  <!-- Phone 모달 -->
+  <div id="phoneModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="email-modal-card">
+      <div class="email-modal-title">연락처</div>
+      <div class="email-modal-address">010-3090-7243</div>
+      <div class="email-modal-actions">
+        <button class="email-modal-btn copy" onclick="navigator.clipboard.writeText('010-3090-7243').then(()=>{this.textContent='복사됨 ✓';setTimeout(()=>{this.textContent='번호 복사'},1500)})">번호 복사</button>
+        <button class="email-modal-btn close-btn" onclick="document.getElementById('phoneModal').style.display='none'">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email 모달 -->
+  <div id="emailModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="email-modal-card">
+      <div class="email-modal-title">이메일 주소</div>
+      <div class="email-modal-address">95jinhong@gmail.com</div>
+      <div class="email-modal-actions">
+        <button class="email-modal-btn copy" onclick="navigator.clipboard.writeText('95jinhong@gmail.com').then(()=>{this.textContent='복사됨 ✓';setTimeout(()=>{this.textContent='주소 복사'},1500)})">주소 복사</button>
+        <button class="email-modal-btn close-btn" onclick="document.getElementById('emailModal').style.display='none'">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 박진홍 · DevOps Engineer</p>
+    <p style="margin-top:0.5rem;">
+      <a href="https://github.com/95jinhong" target="_blank" rel="noopener noreferrer">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/devopsengineer-jinhongpark" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       Scripts
+       ============================================================ -->
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      themeVariables: {
+        fontFamily: "'Noto Sans KR', 'Inter', sans-serif",
+        fontSize: '13px'
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+  </script>
+
+  <script>
+    // ── 다크모드 토글 ──
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+    });
+
+    // ── 슬라이더 ──
+    function slideTo(id, index) {
+      const slider = document.getElementById(id);
+      const slides = slider.querySelectorAll('.slide');
+      const dots = slider.querySelectorAll('.dot');
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      slider.querySelector('.slider-track').style.transform = `translateX(-${index * 100}%)`;
+    }
+    function slideMove(id, dir) {
+      const slider = document.getElementById(id);
+      const slides = slider.querySelectorAll('.slide');
+      const current = [...slides].findIndex(s => s.classList.contains('active'));
+      slideTo(id, (current + dir + slides.length) % slides.length);
+    }
+
+    // Toggle project accordion
+    function toggleProject(id) {
+      const card = document.getElementById(id);
+      card.classList.toggle('open');
+      const btn = card.querySelector('.project-header');
+      if (btn) btn.setAttribute('aria-expanded', card.classList.contains('open'));
+    }
+
+    // Toggle company accordion
+    function toggleCompany(companyId) {
+      const block = document.getElementById(companyId);
+      if (!block) return;
+      block.classList.toggle('collapsed');
+
+      const btn = block.querySelector('.company-show-toggle');
+      if (btn) {
+        const textEl = btn.querySelector('.toggle-text');
+        if (block.classList.contains('collapsed')) {
+          textEl.textContent = '전체 보기';
+          btn.lastChild.textContent = ' ▸';
+        } else {
+          textEl.textContent = '프로젝트 접기';
+          btn.lastChild.textContent = ' ▾';
+        }
+      }
+    }
+
+    // Nav & TOC show/hide based on skills section visibility
+    (function() {
+      var nav = document.querySelector('.sticky-nav');
+      var toc = document.getElementById('toc');
+      var skillsSection = document.getElementById('skills');
+      if (!skillsSection) return;
+
+      function checkNav() {
+        var rect = skillsSection.getBoundingClientRect();
+        var show = rect.top <= 0;
+        if (nav) nav.classList.toggle('visible', show);
+        if (toc) toc.classList.toggle('visible', show);
+      }
+
+      window.addEventListener('scroll', checkNav, { passive: true });
+      checkNav();
+    })();
+
+    // IntersectionObserver for nav active state
+    (function() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+      const navObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(function(link) {
+              if (link.dataset.section === id) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, {
+        rootMargin: '-20% 0px -70% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(function(section) {
+        navObserver.observe(section);
+      });
+    })();
+
+    // IntersectionObserver for section fade-up animations
+    (function() {
+      const animatedSections = document.querySelectorAll('.section-animate');
+
+      const fadeObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '0px 0px -5% 0px',
+        threshold: 0
+      });
+
+      animatedSections.forEach(function(section) {
+        fadeObserver.observe(section);
+      });
+    })();
+
+    // TOC active state
+    (function() {
+      const tocLinks = document.querySelectorAll('.toc-link[data-toc]');
+      if (!tocLinks.length) return;
+
+      function setActive(id) {
+        tocLinks.forEach(function(link) {
+          if (link.dataset.toc === id) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      // 섹션 + 회사 블록 모두 관찰
+      const targets = document.querySelectorAll('section[id], .company-block[id]');
+      const tocObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      }, {
+        rootMargin: '-15% 0px -75% 0px',
+        threshold: 0
+      });
+
+      targets.forEach(function(el) { tocObserver.observe(el); });
+
+      // 클릭 시 회사 아코디언 자동 열기
+      tocLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          const id = this.dataset.toc;
+          if (id && id.startsWith('company-')) {
+            const block = document.getElementById(id);
+            if (block && block.classList.contains('collapsed')) {
+              toggleCompany(id);
+            }
+          }
+        });
+      });
+    })();
+
+    // Page Toggle FAB: 1st click expands label, 2nd click navigates
+    (function() {
+      const fab = document.querySelector('.page-fab');
+      if (!fab) return;
+
+      fab.addEventListener('click', function(e) {
+        if (!fab.classList.contains('expanded')) {
+          e.preventDefault();
+          fab.classList.add('expanded');
+        }
+      });
+
+      document.addEventListener('click', function(e) {
+        if (fab.classList.contains('expanded') && !fab.contains(e.target)) {
+          fab.classList.remove('expanded');
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && fab.classList.contains('expanded')) {
+          fab.classList.remove('expanded');
+          fab.blur();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
