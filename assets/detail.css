@@ -29,12 +29,41 @@ button { font: inherit; color: inherit; }
 
 /* 회사 · 프로젝트 */
 .main { min-width: 0; }
-.co + .co { margin-top: 72px; padding-top: 20px; border-top: 1.5px solid var(--rule); }
+.co + .co { margin-top: 88px; }
+/* 회사 소개 띠 — 왼쪽 화면 이미지, 오른쪽 아래 큰 이름 · 소개와 규모 · 직무와 기간 */
+.co-band { display: flex; align-items: flex-end; gap: 28px; padding: 20px 0 18px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--line); }
+.cb-pics { display: flex; gap: 14px; flex: none; }
+.cb-pics img { display: block; border: 1px solid var(--line); background: #fff; }
+.co-band.phone .cb-pics img { height: 300px; width: auto; border-radius: 14px; }
+.co-band.wide .cb-pics img { height: 250px; width: auto; max-width: 460px; object-fit: cover; border-radius: 10px; }
+.cb-text { min-width: 0; padding-bottom: 2px; }
+.cb-who { display: flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); }
+.cb-name { margin-top: 6px; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--strong); }
+.cb-env { margin-top: 12px; font-size: 1.02rem; line-height: 1.55; color: #333; }
+.cb-env .nb { white-space: nowrap; }
+/* 사진 1장: 참고 이미지처럼 왼쪽 사진 · 오른쪽 아래 글. 높이 170px(2026-12-09 띠 크기 B) — 원본(464~528px)보다 작게만 쓴다 */
+.co-band.single .cb-pics img { height: 170px; width: auto; border-radius: 10px; }
+/* 가로 사진이 여러 장일 때: 사진을 위에 같은 크기로 나란히, 글은 아래 */
+.co-band.wide { display: block; }
+.co-band.wide .cb-pics { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
+.co-band.wide .cb-pics img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 10px; }
+.co-band.wide .cb-pics img.fit-cover { object-fit: cover; }
+.co-band.wide .cb-pics img.fit-contain { object-fit: contain; padding: 0 6%; }
+.co-band.wide .cb-text { margin-top: 18px; }
+.cb-intro { margin-top: 8px; font-size: 1rem; font-weight: 500; line-height: 1.55; color: var(--strong); max-width: 60ch; }
+.cb-intro + .cb-env { margin-top: 6px; font-size: .9rem; color: var(--muted); }
 .co-head { display: flex; align-items: center; gap: 8px; }
 .co-icon { width: 20px; height: 20px; object-fit: contain; }
 .co-name { font-size: 1.1rem; font-weight: 700; color: var(--strong); }
 .co-role { font-size: .9rem; color: var(--muted); }
 .co-period { margin-left: auto; font-size: .84rem; color: var(--muted); }
+/* 회사 소개 — 이력서 경력 요약의 소개 줄 · 담당 줄을 그대로 */
+.co-intro { margin-top: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: .88rem; line-height: 1.6; }
+.co-env { color: var(--muted); }
+.co-lines { margin-top: 6px; list-style: none; max-width: 80ch; }
+.co-lines li { position: relative; padding-left: 1em; }
+.co-lines li + li { margin-top: 2px; }
+.co-lines li::before { content: "-"; position: absolute; left: 0; color: var(--muted); }
 .proj { margin-top: 30px; scroll-margin-top: 20px; }
 .proj + .proj { margin-top: 56px; }
 /* 서랍에서 이동하면 초점을 프로젝트로 옮긴다(다음 Tab이 거기서 이어짐) — 글 전체 테두리는 그리지 않음 */
@@ -48,6 +77,22 @@ figure { margin-top: 16px; }
 .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in; text-align: left; }
 .zoom img, .zoom svg { display: block; width: 100%; height: auto; }
 figcaption { margin-top: 5px; font-size: .78rem; color: var(--muted); }
+
+/* 그림 넘기기 — 기존 포트폴리오처럼 한 칸 안에서 이전 · 다음. 모든 그림을 같은 칸에 겹쳐 두어 칸 높이 = 가장 큰 그림(넘겨도 아래 글이 출렁이지 않음) */
+.slider { margin-top: 16px; }
+.sl-stage { position: relative; }
+.slides { display: grid; }
+.slides > .slide { grid-area: 1 / 1; align-self: center; margin: 0; visibility: hidden; opacity: 0; transition: opacity .2s cubic-bezier(.25, 1, .5, 1), visibility 0s linear .2s; }
+.slides > .slide.is-active { visibility: visible; opacity: 1; transition: opacity .2s cubic-bezier(.25, 1, .5, 1); }
+.sl-btn { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; width: 38px; height: 38px; display: grid; place-items: center; padding: 0 0 3px;
+  border: 1px solid var(--strong); border-radius: 50%; background: rgba(255, 255, 255, .94); font-size: 1.45rem; line-height: 1; cursor: pointer; }
+.sl-btn:hover { background: var(--strong); color: #fff; }
+.sl-btn.prev { left: 10px; }
+.sl-btn.next { right: 10px; }
+.sl-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.sl-dot { width: 9px; height: 9px; padding: 0; border: 1px solid var(--strong); border-radius: 50%; background: #fff; cursor: pointer; }
+.sl-dot[aria-current="true"] { background: var(--strong); }
+.sl-count { margin-left: 4px; font-size: .74rem; color: var(--muted); }
 
 .lbl { margin-top: 22px; font-size: .82rem; font-weight: 700; color: var(--strong); padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
@@ -99,6 +144,8 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .mhead, .mbar { display: none; }
 
 @media (max-width: 760px) {
+  .co-band { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .cb-pics { max-width: 100%; overflow-x: auto; }
   html { font-size: 16px; }
   .wrap { display: block; padding: 0 18px 110px; }
   .side { display: none; }
@@ -131,6 +178,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .slides > .slide, .slides > .slide.is-active { transition: none; }
   html { scroll-behavior: auto; }
   .drawer[open], .lightbox[open] { animation: none; }
   .page-fab, .page-fab-label { transition: none; }

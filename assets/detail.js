@@ -102,6 +102,32 @@
     });
   }
 
+  // 그림 넘기기 — 이전 · 다음 · 점, 끝에서 처음으로 돌아감. 칸 안에 초점이 있으면 ← → 키로도 넘긴다
+  function setupSliders() {
+    document.querySelectorAll('.slider').forEach((slider) => {
+      const slides = [...slider.querySelectorAll('.slide')];
+      const dots = [...slider.querySelectorAll('.sl-dot')];
+      const count = slider.querySelector('.sl-count');
+      let cur = 0;
+      function show(i) {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach((s, k) => {
+          s.classList.toggle('is-active', k === cur);
+          if (k === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        });
+        dots.forEach((d, k) => d.setAttribute('aria-current', String(k === cur)));
+        if (count) count.textContent = `${cur + 1} / ${slides.length}`;
+      }
+      slider.querySelector('.sl-btn.prev').addEventListener('click', () => show(cur - 1));
+      slider.querySelector('.sl-btn.next').addEventListener('click', () => show(cur + 1));
+      dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+      slider.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+      });
+    });
+  }
+
   // 전환 버튼 — 휴대폰에서는 첫 누름에 이름을 펼치고 두 번째 누름에 이동(이력서 화면과 같은 동작)
   function setupFab() {
     const fab = document.querySelector('.page-fab');
@@ -121,5 +147,6 @@
   watchPosition();
   setupDrawer();
   setupLightbox();
+  setupSliders();
   setupFab();
 })();
