@@ -80,6 +80,17 @@ figure { margin-top: 16px; }
 /* 사진 · 캡처(래스터)는 기본 크기를 줄인다 — 높이 340px까지, 원본보다 키우지 않음(2026-12-09 Q48 = B). 구성도(SVG)는 칸 폭 그대로, 누르면 크게 보기 */
 .zoom:has(> img) { width: fit-content; max-width: 100%; }
 .zoom > img { width: auto; max-width: 100%; max-height: 340px; }
+.zoom.full { width: 100%; }
+.zoom.full > img { width: 100%; max-height: none; }
+.lead { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 28px; align-items: start; }
+/* 글형 프로젝트(U1~) — 그림 오른쪽 결과(기여도), 아래 글, 맨 아래 쓴 기술(연하게) · 링크 */
+.res { margin-top: 16px; font-size: .86rem; line-height: 1.55; }
+.res .rk { font-size: .78rem; font-weight: 700; color: var(--strong); padding-bottom: 4px; border-bottom: 1.5px solid var(--rule); }
+.res ul { list-style: none; margin-top: 10px; } .res li { font-size: .9rem; line-height: 1.6; text-wrap: pretty; } .res li + li { margin-top: 9px; }
+.res b { color: var(--strong); }
+.story { margin-top: 22px; font-size: .93rem; line-height: 1.75; text-wrap: pretty; } .story p + p { margin-top: 10px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); }
+.stack { font-size: .8rem; color: #707070; } .foot .links { margin-top: 0; }
 figcaption { margin-top: 5px; font-size: .78rem; color: var(--muted); }
 
 /* 그림 넘기기 — 기존 포트폴리오처럼 한 칸 안에서 이전 · 다음. 모든 그림을 같은 칸에 겹쳐 두어 칸 높이 = 가장 큰 그림(넘겨도 아래 글이 출렁이지 않음) */
@@ -169,6 +180,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
   .proj-head { flex-wrap: wrap; }
   .proj-period { margin-left: 0; flex-basis: 100%; }
   .two, .brief { display: block; }
+  .lead { display: block; }
   dl { grid-template-columns: 4.6em 1fr; }
   .zoom { overflow-x: auto; }
   .lightbox { width: 100vw; max-height: 100vh; height: 100vh; padding: 48px 0 0; }
