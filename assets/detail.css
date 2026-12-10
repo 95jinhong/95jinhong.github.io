@@ -41,6 +41,7 @@ button { font: inherit; color: inherit; }
 .cb-name { margin-top: 6px; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--strong); }
 .cb-env { margin-top: 12px; font-size: 1.02rem; line-height: 1.55; color: #333; }
 .cb-env .nb { white-space: nowrap; }
+.nb { white-space: nowrap; } /* 하이픈으로 이은 영문 낱말(On-demand 등)을 하이픈에서 끊지 않음 — 2026-12-10 U6 */
 /* 사진 1장: 참고 이미지처럼 왼쪽 사진 · 오른쪽 아래 글. 높이 170px(2026-12-09 띠 크기 B) — 원본(464~528px)보다 작게만 쓴다 */
 .co-band.single .cb-pics img { height: 170px; width: auto; border-radius: 10px; }
 /* 가로 사진이 여러 장일 때: 사진을 위에 같은 크기로 나란히, 글은 아래 */
