@@ -105,6 +105,9 @@ ul { list-style: none; }
 .btm-m { font-size: 0.86rem; font-weight: 600; color: #000; line-height: 1.4; }
 .btm-s { font-size: 0.78rem; color: #555; line-height: 1.45; }
 
+/* 프로젝트 제목 → 상세 화면 링크: 화면 · 인쇄 모두 평소에는 일반 제목처럼 보인다 */
+.title-link { color: inherit; text-decoration: none; }
+
 /* ── 웹 화면용(인쇄 · PDF에는 적용되지 않음) ── */
 @media screen {
   html { font-size: 15px; scroll-behavior: smooth; }
@@ -119,6 +122,8 @@ ul { list-style: none; }
   .proj, .xco { scroll-margin-top: 16px; }
   a:hover { text-decoration-color: #000; }
   a:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  /* 제목 링크는 마우스를 올렸을 때만 밑줄 */
+  .title-link:hover { text-decoration: underline; text-decoration-color: #000; text-underline-offset: 3px; }
 
   .page-fab { position: fixed; bottom: 24px; right: 24px; z-index: 100; display: inline-flex; align-items: center; justify-content: center;
     min-width: 40px; height: 40px; padding: 0 11px; background: #1f2937; color: #fff; border-radius: 20px;
@@ -262,7 +267,7 @@ ul { list-style: none; }
   </div>
 
   <article class="proj" id="proj-barracks">
-    <div class="proj-head"><h3 class="proj-title">사내 인프라 플랫폼 '배럭' 구축 및 운영</h3><span class="proj-period mono">2026.07 — 2026.08</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-barracks">사내 인프라 플랫폼 '배럭' 구축 및 운영</a></h3><span class="proj-period mono">2026.07 — 2026.08</span></div>
     <div class="story">
       <p>서버 · Kafka · 접근 권한 같은 인프라 요청을 Jira 티켓으로 받아 운영자가 직접 코드를 고치고 배포하다 보니, 처리 속도와 범위가 담당자 일정과 도메인 지식에 묶여 있었습니다.</p>
       <p>새 배포 시스템을 만들면 권한과 장애 지점이 하나 더 늘어나므로, 플랫폼은 <b>신청 · 승인 · 추적만 맡는 컨트롤러</b>로 두고 실제 배포는 이미 검증된 GitHub Actions와 ArgoCD(약 400개 앱)에 맡겼습니다.</p>
@@ -272,7 +277,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-agentcore">
-    <div class="proj-head"><h3 class="proj-title">AWS Bedrock AgentCore 인프라 · 관측 구축</h3><span class="proj-period mono">2026.08</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-agentcore">AWS Bedrock AgentCore 인프라 · 관측 구축</a></h3><span class="proj-period mono">2026.08</span></div>
     <div class="story">
       <p>LLM 기능은 에러 없이도 응답이 느려지거나 품질이 떨어지고 비용이 늘 수 있는데, AgentCore 기본 관측은 사내 Grafana 체계와 떨어져 있어 이런 변화를 알아채고 원인을 찾기 어려웠습니다.</p>
       <p>가용성만이 아니라 <b>품질과 비용도 운영 지표로</b> 보기로 하고, 도구를 새로 들이는 대신 추론 지연 · 토큰 사용량 · 캐시 적중을 기존 OpenTelemetry · Grafana Stack으로 수집해 다른 서비스와 같은 대시보드와 알림으로 다루는 쪽을 택했습니다.</p>
@@ -282,7 +287,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-eks-update">
-    <div class="proj-head"><h3 class="proj-title">EKS 무중단 업데이트 전략 수립</h3><span class="proj-period mono">2023.02 — 현재</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-eks-update">EKS 무중단 업데이트 전략 수립</a></h3><span class="proj-period mono">2023.02 — 현재</span></div>
     <div class="story">
       <p>In-place 방식으로 업데이트하던 중 Istio 호환성 문제로 장애가 났고, 한번 올리면 되돌릴 수 없다는 위험을 확인했습니다. EKS 업데이트는 지원 기간 때문에 해마다 여러 버전을 한꺼번에 올려야 하는 작업이기도 했습니다.</p>
       <p>클러스터를 이중으로 띄우는 비용보다 실트래픽 검증과 즉시 롤백이 중요하다고 보고 <b>Blue-Green 방식</b>을 택했습니다. 매년 반복할 작업이라, 한 번의 성공보다 누가 해도 같은 결과가 나오는 절차로 만드는 데 무게를 뒀습니다.</p>
@@ -292,7 +297,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-observability">
-    <div class="proj-head"><h3 class="proj-title">통합 Observability 체계 구축</h3><span class="proj-period mono">2023.03 — 2024</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-observability">통합 Observability 체계 구축</a></h3><span class="proj-period mono">2023.03 — 2024</span></div>
     <div class="story">
       <p>Datadog은 사용량에 비례해 비용이 늘어, 비용을 맞추려고 APM 샘플링을 낮추고 APM은 운영 환경에만 붙여야 했습니다. 로그 · 메트릭 · 트레이스도 서로 다른 도구에 나뉘어 있어 장애 원인을 찾는 데 시간이 걸렸습니다.</p>
       <p>관측을 줄여야 비용이 맞는 구조 자체를 바꿔야 한다고 봤습니다. 직접 운영하는 부담은 생기지만 사용량 과금과 벤더 종속에서 벗어날 수 있는 <b>오픈소스 Grafana Stack</b>을 택했고, 계측은 벤더 중립인 OpenTelemetry로 통일해 로그 · 메트릭 · 트레이스를 한곳에서 이어 보기로 했습니다.</p>
@@ -302,7 +307,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-slo">
-    <div class="proj-head"><h3 class="proj-title">SLI/SLO 체계 도입 및 운영</h3><span class="proj-period mono">2025.04 — 2025.05</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-slo">SLI/SLO 체계 도입 및 운영</a></h3><span class="proj-period mono">2025.04 — 2025.05</span></div>
     <div class="story">
       <p>가용성과 응답시간 목표가 수치로 정해져 있지 않아, 장애 우선순위와 배포 리스크를 담당자 경험에 기대어 판단하고 있었습니다.</p>
       <p>인프라 지표 대신 접수 · 예약 같은 <b>핵심 사용자 흐름</b>의 성공률과 응답시간을 SLI로 잡고, 99.9% 목표와 Error Budget을 개발팀과 같이 보는 기준으로 삼았습니다.</p>
@@ -312,7 +317,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-cost">
-    <div class="proj-head"><h3 class="proj-title">인프라 비용 구조 개선</h3><span class="proj-period mono">2025.03 — 2025.04</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-cost">인프라 비용 구조 개선</a></h3><span class="proj-period mono">2025.03 — 2025.04</span></div>
     <div class="story">
       <p>운영 환경이 On-demand 위주였고 Node/AZ 간 가용성까지 보장하다 보니 인스턴스 비용이 많이 발생하고 있었습니다. Spot을 늘리면 줄일 수 있지만, 예전에 Spot만으로 운영하다 회수로 장애를 겪은 적이 있어 무작정 늘릴 수는 없었습니다.</p>
       <p>그래서 비율을 정하기 전에 서비스가 <b>회수를 견딜 수 있는지부터</b> 나눴습니다. 재시작해도 되는 API 서버는 Spot에 두고, 오프셋 누락 위험이 있는 Kafka Consumer는 격리하고, 회수가 몰려도 버틸 만큼의 On-demand는 남기기로 했습니다.</p>
@@ -322,7 +327,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-security">
-    <div class="proj-head"><h3 class="proj-title">보안 탐지 · 대응 자동화 및 통합 인증</h3><span class="proj-period mono">2025.09 — 2025.10</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-security">보안 탐지 · 대응 자동화 및 통합 인증</a></h3><span class="proj-period mono">2025.09 — 2025.10</span></div>
     <div class="story">
       <p>침입이나 공격 징후는 사람이 콘솔을 직접 확인해야 알 수 있어, 알아채는 시점이 늦을 수밖에 없었습니다.</p>
       <p>알림이 많으면 결국 안 보게 되므로, 리소스 단위가 아니라 조사결과 단위로 묶어 <b>HIGH · CRITICAL만</b> 받기로 했습니다. 차단을 맡는 WAF는 정상 요청을 막을 위험이 있어, Count 모드로 오탐 범위를 먼저 확인한 뒤 Block으로 전환하는 순서를 택했습니다.</p>
@@ -332,7 +337,7 @@ ul { list-style: none; }
   </article>
 
   <article class="proj" id="proj-iac">
-    <div class="proj-head"><h3 class="proj-title">IaC 도입 및 인프라 형상관리 체계 구축</h3><span class="proj-period mono">2024.04 — 2024.06</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-iac">IaC 도입 및 인프라 형상관리 체계 구축</a></h3><span class="proj-period mono">2024.04 — 2024.06</span></div>
     <div class="story">
       <p>콘솔과 CLI로 직접 운영하다 보니 변경 이력을 추적하기 어려웠고, 환경마다 형상이 달라지면서 어떤 리소스가 운영되고 있는지 추적 · 관리하기도 어려웠습니다.</p>
       <p>AWS만 코드로 옮겨서는 부족하다고 봤습니다. 권한과 접근 정책처럼 사람이 콘솔에서 바꾸는 것이 남아 있으면 이력과 리뷰가 거기서 끊기기 때문에, Terraform으로 관리하는 대상을 <b>인프라 전반으로</b> 넓히기로 했습니다.</p>
@@ -346,8 +351,8 @@ ul { list-style: none; }
     <ul>
       <li><span><b>AI 운영 자동화</b>: 분기마다 수작업으로 하던 IAM 최소권한 · DB 접속기록 · 정보자산 점검과 월간 SLO 리뷰 · DevOps 미팅 자료 작성을 Claude 스킬(사내 플러그인)로 만들어, 사람은 자동으로 나온 결과를 검토하는 일만 하도록 바꿨습니다.</span><span class="p mono">2026.06 — 2026.10</span></li>
       <li><span><b>장애 대응 체계</b>: 장애가 나면 DevOps 1명이 컨트롤 타워를 맡아 등급(1~3)에 따라 공지와 대응을 이끄는 체계를 만들고, K8s · AWS · APM을 순서대로 확인하는 공통 점검 매뉴얼을 정리했습니다.</span><span class="p mono">2025.05</span></li>
-      <li><span><b>CI 빌드 캐시</b>: 빌드마다 새로 뜨는 Self-hosted Runner에서는 Docker 캐시가 재사용되지 않아 매번 3~4분이 걸렸습니다. 공통 워크플로에 ECR 레지스트리 캐시를 적용해 개발자 코드 수정 없이 <b>30초 내외</b>(재실행 기준)로 줄였습니다.</span><span class="p mono">2025.03 — 2025.06</span></li>
-      <li><span><b>사내 Proxmox 가상화</b>: ESXi · Xen과 비교해 Proxmox VE를 골랐고, 추가 서버 구매 없이 기존 장비를 클러스터로 묶어 신규 서버 세팅을 <b>약 30분에서 약 1분</b>으로 줄였습니다.</span><span class="p mono">2026.01 — 2026.02</span></li>
+      <li id="proj-ci"><span><b><a class="title-link" href="portfolio.html#proj-ci">CI 빌드 캐시</a></b>: 빌드마다 새로 뜨는 Self-hosted Runner에서는 Docker 캐시가 재사용되지 않아 매번 3~4분이 걸렸습니다. 공통 워크플로에 ECR 레지스트리 캐시를 적용해 개발자 코드 수정 없이 <b>30초 내외</b>(재실행 기준)로 줄였습니다.</span><span class="p mono">2025.03 — 2025.06</span></li>
+      <li id="proj-proxmox"><span><b><a class="title-link" href="portfolio.html#proj-proxmox">사내 Proxmox 가상화</a></b>: ESXi · Xen과 비교해 Proxmox VE를 골랐고, 추가 서버 구매 없이 기존 장비를 클러스터로 묶어 신규 서버 세팅을 <b>약 30분에서 약 1분</b>으로 줄였습니다.</span><span class="p mono">2026.01 — 2026.02</span></li>
     </ul>
   </div>
 
@@ -358,7 +363,7 @@ ul { list-style: none; }
   </div>
 
   <article class="proj" id="proj-ibk">
-    <div class="proj-head"><h3 class="proj-title">IBK기업은행 Naver Cloud Hybrid Infra 구축</h3><span class="proj-period mono">2022.08 — 2022.12</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-ibk">IBK기업은행 Naver Cloud Hybrid Infra 구축</a></h3><span class="proj-period mono">2022.08 — 2022.12</span></div>
     <div class="story">
       <p>IBK기업은행의 레거시 DR 센터를 쿠버네티스 기반으로 전환하는 프로젝트였습니다. 은행 내부에 두는 Naver Private Cloud(Neurocloud)는 콘솔과 관리 기능을 쓰려면 Naver Cloud(public)와 통신해야 하는데, 금융권 망분리 규제로 외부 통신이 막혀 있었습니다.</p>
       <p>망분리 원칙을 지키면서 필요한 통신만 여는 방법을 찾아야 했습니다. <b>Squid Proxy를 거치는 통신 경로</b>를 따로 만들기로 하고, Link-Local IP 제약 같은 나머지 통신 문제도 구간마다 대안을 정했습니다. SKT TKS 오픈소스는 망분리 환경에서 검증된 기능만 도입하기로 했습니다.</p>
@@ -382,7 +387,7 @@ ul { list-style: none; }
   </div>
 
   <article class="proj" id="proj-ns">
-    <div class="proj-head"><h3 class="proj-title">NS홈쇼핑 커머스 인프라 설계 및 구축</h3><span class="proj-period mono">2022.02 — 2022.06</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-ns">NS홈쇼핑 커머스 인프라 설계 및 구축</a></h3><span class="proj-period mono">2022.02 — 2022.06</span></div>
     <div class="story">
       <p>NS홈쇼핑의 모놀리식 커머스를 MSA로 전환하는 프로젝트였습니다. 온프레미스 VMware 환경에 쿠버네티스 인프라를 새로 구성하면서, 한 도메인의 장애가 결제 · 장바구니 같은 핵심 도메인으로 번지지 않게 해야 했습니다.</p>
       <p>외부 요청 경로를 <b>두 단계로 설계</b>해, 이중화한 HAProxy가 노드까지 전달하고 Istio가 서킷브레이커 · 타임아웃으로 서비스 간 장애 전파를 막게 했습니다.</p>
@@ -393,7 +398,7 @@ ul { list-style: none; }
   </div>
 
   <article class="proj" id="proj-aims">
-    <div class="proj-head"><h3 class="proj-title">AIMS(Solum) Outer 인프라 설계 및 구축</h3><span class="proj-period mono">2021.06 — 2021.12</span></div>
+    <div class="proj-head"><h3 class="proj-title"><a class="title-link" href="portfolio.html#proj-aims">AIMS(Solum) Outer 인프라 설계 및 구축</a></h3><span class="proj-period mono">2021.06 — 2021.12</span></div>
     <div class="story">
       <p>Solum의 ESL(전자가격표) 솔루션 AIMS는 Docker Compose로 구성돼 있어 서비스를 확장할수록 관리가 어려웠고, 대용량 업데이트 처리도 느렸습니다. 기존 구성에서는 어디가 병목인지 볼 방법도 없었습니다.</p>
       <p>확장과 관리 문제는 쿠버네티스 전환으로 풀었지만 성능은 옮기는 것만으로 나아지지 않아, <b>병목을 측정할 수 있는 환경</b>을 만들어 설정을 바꿀 때마다 수치로 비교하기로 했습니다.</p>
@@ -417,10 +422,10 @@ ul { list-style: none; }
 <section class="sec blogs">
   <h2 class="sec-title">기술 블로그</h2>
   <ul class="blog-list">
-    <li><a href="https://boostbrothers.github.io/2026-10-05-devops-barracks-platform">사내 인프라 플랫폼 배럭 구축기</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2026.10</span></li>
-    <li><a href="https://boostbrothers.github.io/2025-04-07-devops-eks-new-upgrade">EKS 1.32 업데이트 그리고 새로운 업데이트 방식</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2025.04</span></li>
-    <li><a href="https://boostbrothers.github.io/2023-11-01-infra-karpenter-migration">AWS Node Auto Scaler Karpenter 도입기</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2023.11</span></li>
-    <li><a href="https://boostbrothers.github.io/2023-07-16-infra-eks-update">Gitops를 활용한 AWS EKS Blue-Green 업데이트 적용기</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2023.07</span></li>
+    <li><a href="https://boostbrothers.github.io/2026-10-05-devops-barracks-platform/">사내 인프라 플랫폼 배럭 구축기</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2026.10</span></li>
+    <li><a href="https://boostbrothers.github.io/2025-04-07-devops-eks-new-upgrade/">EKS 1.32 업데이트 그리고 새로운 업데이트 방식</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2025.04</span></li>
+    <li><a href="https://boostbrothers.github.io/2023-11-01-infra-karpenter-migration/">AWS Node Auto Scaler Karpenter 도입기</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2023.11</span></li>
+    <li><a href="https://boostbrothers.github.io/2023-07-16-infra-eks-update/">Gitops를 활용한 AWS EKS Blue-Green 업데이트 적용기</a><span class="src">비브로스 기술 블로그</span><span class="d mono">2023.07</span></li>
   </ul>
 </section>
 
@@ -444,14 +449,14 @@ ul { list-style: none; }
 </section>
 
 </div>
-<a href="portfolio.html" class="page-fab" aria-label="포트폴리오 보기">
+<a href="portfolio.html" class="page-fab" aria-label="프로젝트 상세 보기">
   <svg class="page-fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <rect x="3" y="3" width="7" height="7"/>
     <rect x="14" y="3" width="7" height="7"/>
     <rect x="14" y="14" width="7" height="7"/>
     <rect x="3" y="14" width="7" height="7"/>
   </svg>
-  <span class="page-fab-label">포트폴리오 보기</span>
+  <span class="page-fab-label">프로젝트 상세 보기</span>
 </a>
 
 <script>
