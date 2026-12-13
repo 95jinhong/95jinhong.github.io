@@ -83,6 +83,8 @@ figure { margin-top: 16px; }
 .zoom > img { width: auto; max-width: 100%; max-height: 340px; }
 .zoom.full { width: 100%; }
 .zoom.full > img { width: 100%; max-height: none; }
+.zoom.center { width: 100%; } /* 슬라이드 첫 장의 앱 화면 — 테두리는 칸 폭, 사진은 크기 그대로 가운데(U15 Q1 B) */
+.zoom.center > img { margin: 0 auto; }
 .lead { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 28px; align-items: start; }
 .lead.wide { grid-template-columns: 1.9fr 1fr; } /* 넓은 구성도 한 장짜리 — 그림 칸만 넓힘(U4-2 Q1 B) */
 /* 글형 프로젝트(U1~) — 그림 오른쪽 결과(기여도), 아래 글, 맨 아래 쓴 기술(연하게) · 링크 */
