@@ -109,7 +109,7 @@ ul { list-style: none; }
 @media print { .screen-only { display: none !important; } }
 
 /* 화면에 더한 요소의 색 — 이력서 원본과 같은 흑백 */
-:root { --bg: #fff; --text: #1a1a1a; --strong: #000; --rule: #000; --muted: #555; --line: #d6d6d6; --soft: #444; --faint: #a8a8a8;
+:root { --bg: #fff; --text: #1a1a1a; --strong: #000; --rule: #000; --muted: #555; --line: #d6d6d6; --soft: #444; --faint: #a8a8a8; --dim: #767676;
   --now: #000; --now-text: #fff; --now-bg: #1a1a1a; }
 
 /* ── 웹 화면용(인쇄 · PDF에는 적용되지 않음) ── */
@@ -152,8 +152,9 @@ ul { list-style: none; }
   .ic-name { color: var(--strong); font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
   .ic-intro { margin-top: 8px; color: var(--text); font-weight: 600; line-height: 1.5; }
   .ic-facts { margin-top: 8px; color: var(--muted); font-size: 0.87rem; }
-  .stack { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding: 0; list-style: none; }
-  .stack li { padding: 1px 7px; border: 1px solid var(--line); border-radius: 3px; color: var(--soft); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 8px; padding: 0; list-style: none; }
+  .stack li { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+  .stack li:not(:last-child)::after { content: "·"; margin-left: 6px; }
 }
 @media screen and (min-width: 1024px) {
   .layout { display: grid; grid-template-columns: minmax(118px, 1fr) minmax(0, 950px) minmax(118px, 1fr); }
@@ -305,7 +306,7 @@ ul { list-style: none; }
       <p>AI-DLC로 약 2.5주 만에 PoC를 만든 뒤 공동 개발로 넓혔고, 비개발자도 쓸 수 있게 네이밍과 기본값은 폼이 강제하도록 했습니다.</p>
       <p>플랫폼 요청은 <b>평균 6분 안에 완료</b>되며, 현재 서버, 인프라 권한, Kafka, GitHub, 모니터링까지 배럭에서 함께 관리하고 확인할 수 있습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>React</li><li>Go</li><li>PostgreSQL</li><li>Redis</li><li>GitHub Actions</li><li>Terraform</li><li>ArgoCD</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>AI-DLC</li><li>GitHub Actions</li><li>Terraform</li><li>ArgoCD</li><li>Grafana</li></ul>
   </article>
 
   <article class="proj" id="proj-agentcore">
@@ -316,7 +317,7 @@ ul { list-style: none; }
       <p>대시보드 3종과, 백엔드 개발자와 기준을 정한 주간 품질 평가 배치(Argo CronWorkflow)를 구성하고 리소스는 Terraform으로 관리합니다.</p>
       <p>현재 <b>LLM 기능 4종</b>에서 평가 점수가 낮은 응답의 원인을 트레이스로 추적하고, 토큰 · 캐시 지표는 개발자에게 제공합니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>AWS Bedrock AgentCore</li><li>OpenTelemetry</li><li>Grafana</li><li>Argo Workflows</li><li>Terraform</li><li>Python</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>Bedrock AgentCore</li><li>OpenTelemetry</li><li>Grafana</li><li>Argo Workflows</li><li>Strands</li></ul>
   </article>
 
   <article class="proj" id="proj-eks-update">
@@ -327,7 +328,7 @@ ul { list-style: none; }
       <p>샌드박스부터 검증하여 add-on · 3rd-party Chart 호환성을 확인하고, 전환과 롤백 런북에 따라 ALB 타깃그룹 가중치로 트래픽을 10% → 50% → 100%로 옮겼습니다. 첫 전환에서 겪은 DNS TTL 지연과 CDN 캐시 문제는 절차에 넣었고, Kafka Consumer와 배치는 순차 전환 스크립트로 중복 실행을 막았습니다.</p>
       <p>이 절차로 <b>EKS 1.25부터 1.35까지 3년간 무중단</b>으로 올렸고, 업데이트 때 개발자가 따로 손댈 일은 없어졌습니다. 문제가 생기면 가중치를 0%로 돌려 바로 롤백할 수 있습니다. 지금은 NodePool 설계를 통해 In-place 방식으로도 안전하게 업데이트하는 방안을 계획하고 있습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>Amazon EKS</li><li>ALB</li><li>ArgoCD</li><li>Terraform</li><li>Helm</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>EKS</li><li>CDN/ALB</li><li>Route53</li><li>ArgoCD</li><li>Terraform</li><li>Helm</li></ul>
   </article>
 
   <article class="proj" id="proj-observability">
@@ -338,7 +339,7 @@ ul { list-style: none; }
       <p>먼저 메트릭을 Prometheus와 Thanos로 모아 3개 환경을 Grafana 한 곳에서 보게 했습니다. 이어서 OpenSearch의 로그를 Loki로 옮기고, 트레이스는 OpenTelemetry와 Tempo를 개발 환경에서 검증한 뒤 운영에 적용했습니다. 대시보드와 알림까지 갖춘 다음 SaaS 서비스를 단계적으로 해지했습니다.</p>
       <p>전환 뒤 비용은 Datadog APM 대비 <b>약 73%</b>, 로그는 OpenSearch 대비 <b>약 67%</b> 줄었고(연간 기준), 모든 환경에서 관측 가능하도록 확장했습니다. 서버의 로그 · 트레이스 · 메트릭은 Grafana 하나에서 보고 있으며, 현재는 서비스 사용자 관점의 E2E 모니터링까지 확장하고 있습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>Prometheus</li><li>Thanos</li><li>Grafana</li><li>Loki</li><li>Tempo</li><li>OpenTelemetry</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>Prometheus</li><li>Thanos</li><li>Alloy</li><li>Loki</li><li>OpenTelemetry</li><li>Tempo</li></ul>
   </article>
 
   <article class="proj" id="proj-slo">
@@ -349,7 +350,7 @@ ul { list-style: none; }
       <p>개발팀과 핵심 플로우의 대시보드와 알림을 만들고 월간 SLO/DB 리뷰를 운영했습니다. Error Budget이 크게 줄어든 구간은 예외로 넘기지 않고, 회고에서 인프라 · 외부 · 내부 요인으로 나눠 개발팀과 원인을 분석했습니다.</p>
       <p>이후 <b>2025.06~08 3개월 연속 SLO 99.9%를 달성</b>했고, 이 기간 핵심 접수 · 예약 API의 <b>P90도 1초 이내</b> 목표를 지켰습니다. 현재는 KPI 14종 · 룰 60개로 다시 설계하고 표본 가드를 넣어 소량 라우트의 오탐을 없앴습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>OpenTelemetry</li><li>Tempo</li><li>Grafana</li><li>Datadog</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>OpenTelemetry</li><li>Tempo</li><li>Grafana</li><li>OnCall</li><li>Recording Rule</li></ul>
   </article>
 
   <article class="proj" id="proj-cost">
@@ -371,7 +372,7 @@ ul { list-style: none; }
       <p>탐지는 GuardDuty · Security Hub를 Slack 알림으로 이었습니다. 차단은 WAF를 외부 공개 서비스에 단계적으로 적용하면서 CDN을 TLS 기준 3개로 나누고, 웹 · 모바일 · 서버에 WAF SDK와 커스텀 헤더를 넣어 정상 요청과 비정상 요청을 구분했습니다. 이와 함께 사내 도구와 권한은 Keycloak(OIDC/SAML)으로 통합 관리합니다.</p>
       <p>이제 위협은 사람이 찾아보기 전에 실시간 알림으로 먼저 도착하고, <b>외부 서비스 10종 · 3개 환경</b>이 WAF 뒤에서 운영됩니다. 지금은 <b>AI 에이전트로 알림 분석과 공격 대응까지 자동화</b>해, 탐지에서 대응까지 사람이 개입하는 구간을 줄이고 있습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>GuardDuty</li><li>Security Hub</li><li>WAF</li><li>Keycloak</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>GuardDuty</li><li>Security Hub</li><li>WAF</li><li>Keycloak</li><li>Mobile WAF SDK</li></ul>
   </article>
 
   <article class="proj" id="proj-iac">
@@ -410,7 +411,7 @@ ul { list-style: none; }
       <p>SA로 NKS 아키텍처(네트워크 · ACG · 노드그룹)와 SKT TKS 구성을 설계하고 Squid/Socat Proxy 우회 경로를 구성했습니다. 외부/내부 Ingress 노드그룹을 나눠 트래픽 경로를 분리하고, Velero 백업 전략과 운영 매뉴얼을 작성했습니다.</p>
       <p>이 구성이 <b>공공 · 금융권 최초의 NCP Hybrid Cloud</b>가 됐고, 레거시 DR 환경이 K8s 기반으로 바뀌었습니다. 애플리케이션 MSA 설계는 협력사가 맡았습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>NKS</li><li>SKT TKS</li><li>Squid Proxy</li><li>Nexus</li><li>Velero</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>Naver Cloud</li><li>NKS</li><li>SKT TKS</li><li>Squid Proxy</li><li>Velero</li></ul>
   </article>
   </div>
 
@@ -436,7 +437,7 @@ ul { list-style: none; }
       <p>SA로 Rancher 기반 K8s 클러스터를 설계 · 구축하고 Prometheus · EFK · Velero로 관제 · 로깅 · 백업을 갖췄습니다. OS 설정부터 오픈소스 설치까지 모든 구성은 Ansible 플레이북으로 통일했습니다.</p>
       <p>프로젝트 전체로는 <b>메인 로딩 속도 10배</b>, <b>동시&nbsp;접속&nbsp;2만&nbsp;유저</b>를 달성했습니다. 인프라에서는 핵심 도메인의 장애 격리와 Ansible 기반 구성 자동화로 이 규모의 안정성을 뒷받침했습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>Rancher</li><li>Istio</li><li>HAProxy</li><li>Ansible</li><li>Prometheus</li><li>EFK</li><li>Velero</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>VMware</li><li>Rancher</li><li>Istio</li><li>HAProxy</li><li>Ansible</li><li>Prometheus</li><li>EFK</li><li>Velero</li></ul>
   </article>
   </div>
 
@@ -448,7 +449,7 @@ ul { list-style: none; }
       <p>RKE2 기반 K8s와 GitOps 배포 위에 Prometheus · Grafana 대시보드를 구성해 서버 · 파드 · DB · 메시지 큐 지표를 한 화면에 모았습니다. 이를 보며 고객사 개발팀과 볼륨 테스트를 반복해 파드 비율과 스레드 수를 맞췄고, 남은 병목인 DB 디스크 I/O는 Vacuum 조정과 SSD 전환으로 풀었습니다.</p>
       <p>프로젝트 전체로는 <b>100만 건 기준 업데이트 속도가 최대 45%</b>, <b>처리량(TPS)이 약 80%</b> 올랐습니다. 인프라에서는 쿠버네티스 전환과 병목을 수치로 보여 주는 대시보드로 이 튜닝을 뒷받침했습니다.</p>
     </div>
-    <ul class="stack screen-only" aria-label="사용 기술"><li>RKE2</li><li>Prometheus</li><li>Grafana</li><li>PostgreSQL</li><li>RabbitMQ</li></ul>
+    <ul class="stack screen-only" aria-label="사용 기술"><li>On-Premise</li><li>RKE2</li><li>Prometheus</li><li>Grafana</li><li>PostgreSQL</li><li>RabbitMQ</li></ul>
   </article>
 
   <div class="xco next" id="co-hallym">
